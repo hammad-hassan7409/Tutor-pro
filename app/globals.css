@@ -7,6 +7,46 @@
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  /* 24dp sunken (debossed / inset) neumorphic depth tokens */
+  --neu-sunken-24-card:
+    inset 12px 12px 24px rgba(0, 0, 0, 0.94),
+    inset -10px -10px 24px rgba(62, 56, 44, 0.24),
+    inset 0 12px 24px -12px rgba(200, 162, 74, 0.16);
+  --neu-sunken-24-card-hover:
+    inset 14px 14px 24px rgba(0, 0, 0, 0.96),
+    inset -12px -12px 24px rgba(72, 65, 50, 0.3),
+    inset 0 14px 24px -10px rgba(200, 162, 74, 0.26);
+  --neu-sunken-24-sub:
+    inset 10px 10px 24px rgba(0, 0, 0, 0.92),
+    inset -8px -8px 24px rgba(58, 52, 42, 0.22),
+    inset 0 10px 24px -12px rgba(200, 162, 74, 0.16);
+  --neu-sunken-24-control:
+    inset 8px 8px 24px rgba(0, 0, 0, 0.9),
+    inset -8px -8px 24px rgba(62, 56, 44, 0.26),
+    inset 0 8px 24px -12px rgba(200, 162, 74, 0.2);
+  --neu-sunken-24-control-hover:
+    inset 10px 10px 24px rgba(0, 0, 0, 0.94),
+    inset -10px -10px 24px rgba(72, 64, 50, 0.32),
+    inset 0 10px 24px -10px rgba(200, 162, 74, 0.3);
+  --neu-sunken-24-active:
+    inset 10px 10px 24px rgba(0, 0, 0, 0.94),
+    inset -9px -9px 24px rgba(78, 66, 44, 0.32),
+    inset 0 10px 24px -10px rgba(200, 162, 74, 0.34);
+  --neu-sunken-24-gold:
+    inset 8px 8px 24px rgba(68, 48, 8, 0.65),
+    inset -8px -8px 24px rgba(255, 244, 208, 0.42),
+    inset 0 10px 24px -12px rgba(200, 162, 74, 0.45);
+  --neu-sunken-24-gold-hover:
+    inset 10px 10px 24px rgba(58, 40, 6, 0.72),
+    inset -10px -10px 24px rgba(255, 246, 214, 0.48),
+    inset 0 12px 24px -10px rgba(214, 180, 94, 0.52);
+  --neu-sunken-24-modal:
+    inset 14px 14px 24px rgba(0, 0, 0, 0.95),
+    inset -12px -12px 24px rgba(62, 56, 44, 0.24),
+    inset 0 14px 24px -12px rgba(200, 162, 74, 0.2);
+}
+
 @layer base {
   html {
     color-scheme: dark;
@@ -20,54 +60,200 @@
     background-attachment: fixed;
     color: #f5f2eb;
   }
+
+  /* 24dp sunken / inset neumorphic inputs globally */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]),
+  select,
+  textarea {
+    background-image: linear-gradient(145deg, #0b0b0f 0%, #17171d 100%);
+    box-shadow: var(--neu-sunken-24-control);
+    transition:
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 160ms ease;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):hover,
+  select:hover,
+  textarea:hover {
+    box-shadow: var(--neu-sunken-24-control-hover);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="hidden"]):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: rgba(223, 192, 112, 0.55);
+    box-shadow:
+      inset 11px 11px 24px rgba(0, 0, 0, 0.95),
+      inset -10px -10px 24px rgba(78, 69, 52, 0.34),
+      inset 0 10px 24px -8px rgba(200, 162, 74, 0.36);
+  }
+
+  #classical-result-card-printable input,
+  #classical-result-card-printable select,
+  #classical-result-card-printable textarea {
+    background-image: none;
+    box-shadow: none;
+  }
 }
 
 @layer components {
+  /* Primary 24dp sunken neumorphic card / container */
   .lux-card {
-    background: linear-gradient(180deg, rgba(24, 24, 28, 0.96) 0%, rgba(15, 15, 18, 0.99) 100%);
-    border: 1px solid rgba(200, 162, 74, 0.18);
-    box-shadow:
-      inset 0 1px 0 0 rgba(245, 232, 199, 0.07),
-      0 10px 30px -15px rgba(0, 0, 0, 0.8);
+    background: linear-gradient(145deg, #0d0d11 0%, #18181e 100%);
+    border: 1px solid rgba(200, 162, 74, 0.14);
+    box-shadow: var(--neu-sunken-24-card);
   }
 
+  /* Interactive 24dp sunken neumorphic card / widget */
   .lux-card-interactive {
-    background: linear-gradient(180deg, rgba(25, 25, 30, 0.96) 0%, rgba(15, 15, 18, 0.99) 100%);
-    border: 1px solid rgba(200, 162, 74, 0.2);
-    box-shadow:
-      inset 0 1px 0 0 rgba(245, 232, 199, 0.07),
-      0 10px 28px -14px rgba(0, 0, 0, 0.8);
-    transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background: linear-gradient(145deg, #0e0e13 0%, #1a1a21 100%);
+    border: 1px solid rgba(200, 162, 74, 0.16);
+    box-shadow: var(--neu-sunken-24-card);
+    transition:
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
       transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .lux-card-interactive:hover {
-    border-color: rgba(218, 185, 102, 0.48);
-    box-shadow:
-      inset 0 1px 0 0 rgba(245, 232, 199, 0.12),
-      0 14px 34px -14px rgba(200, 162, 74, 0.2);
+    transform: translateY(1px);
+    border-color: rgba(218, 185, 102, 0.32);
+    box-shadow: var(--neu-sunken-24-card-hover);
   }
 
+  .lux-card-interactive:active {
+    transform: translateY(2px);
+  }
+
+  /* 24dp sunken primary champagne-gold CTA button */
   .lux-btn-primary {
-    background: linear-gradient(180deg, #e2c374 0%, #c29b42 100%);
+    background: linear-gradient(145deg, #b58d35 0%, #e7ca7d 100%);
     color: #120f08;
-    border: 1px solid rgba(250, 235, 190, 0.45);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 250, 235, 0.45),
-      0 6px 18px -6px rgba(194, 155, 66, 0.45);
-    transition: filter 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+    border: 1px solid rgba(250, 235, 190, 0.38);
+    box-shadow: var(--neu-sunken-24-gold);
+    transition:
+      filter 170ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .lux-btn-primary:hover {
-    filter: brightness(1.06);
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 250, 235, 0.55),
-      0 8px 22px -6px rgba(214, 180, 94, 0.55);
+    filter: brightness(1.04);
+    transform: translateY(1px);
+    box-shadow: var(--neu-sunken-24-gold-hover);
   }
 
   .lux-btn-primary:active {
-    transform: scale(0.985);
+    transform: translateY(1.5px);
+    filter: brightness(0.98);
+  }
+
+  /* 24dp sunken secondary / neutral button */
+  .neu-btn {
+    background: linear-gradient(145deg, #0e0e13 0%, #1a1a21 100%);
+    border: 1px solid rgba(200, 162, 74, 0.14);
+    box-shadow: var(--neu-sunken-24-control);
+    transition:
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 160ms ease;
+  }
+
+  .neu-btn:hover {
+    transform: translateY(1px);
+    border-color: rgba(214, 180, 94, 0.28);
+    box-shadow: var(--neu-sunken-24-control-hover);
+  }
+
+  .neu-btn:active {
+    transform: translateY(1.5px);
+  }
+
+  /* 24dp sunken active navigation item / selected tab / selected chip */
+  .neu-btn-active {
+    background: linear-gradient(145deg, #13100a 0%, #241e15 100%);
+    border: 1px solid rgba(200, 162, 74, 0.34);
+    box-shadow: var(--neu-sunken-24-active);
+    transition:
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .neu-btn-active:hover {
+    transform: translateY(1px);
+    box-shadow:
+      inset 12px 12px 24px rgba(0, 0, 0, 0.96),
+      inset -10px -10px 24px rgba(84, 71, 47, 0.38),
+      inset 0 12px 24px -8px rgba(200, 162, 74, 0.42);
+  }
+
+  /* 24dp sunken sub-panel / inner card / table row / widget strip */
+  .neu-subcard {
+    background: linear-gradient(145deg, #0c0c10 0%, #17171e 100%);
+    border: 1px solid rgba(200, 162, 74, 0.12);
+    box-shadow: var(--neu-sunken-24-sub);
+  }
+
+  /* 24dp sunken icon tile / avatar badge */
+  .neu-icon-tile {
+    background: linear-gradient(145deg, #100f0c 0%, #201d17 100%);
+    border: 1px solid rgba(200, 162, 74, 0.22);
+    box-shadow: var(--neu-sunken-24-control);
+  }
+
+  /* 24dp sunken badge / pill / progress track */
+  .neu-chip {
+    background: linear-gradient(145deg, #0e0e12 0%, #1c1a17 100%);
+    border: 1px solid rgba(200, 162, 74, 0.16);
+    box-shadow: var(--neu-sunken-24-control);
+  }
+
+  /* 24dp sunken sidebar panel */
+  .neu-sidebar {
+    background: linear-gradient(160deg, #09090c 0%, #141419 100%);
+    border-right: 1px solid rgba(200, 162, 74, 0.16);
+    box-shadow:
+      inset -12px 0 24px rgba(0, 0, 0, 0.92),
+      inset 8px 8px 24px rgba(58, 52, 42, 0.2),
+      inset -8px 0 24px -12px rgba(200, 162, 74, 0.16);
+  }
+
+  /* 24dp sunken top header bar */
+  .neu-topbar {
+    background: linear-gradient(180deg, rgba(10, 10, 13, 0.98) 0%, rgba(20, 20, 25, 0.96) 100%);
+    border-bottom: 1px solid rgba(200, 162, 74, 0.16);
+    box-shadow:
+      inset 0 12px 24px rgba(0, 0, 0, 0.92),
+      inset 0 -8px 24px rgba(58, 52, 42, 0.2),
+      inset 0 8px 24px -14px rgba(200, 162, 74, 0.2);
+  }
+
+  /* 24dp sunken mobile bottom dock */
+  .neu-dock {
+    background: linear-gradient(180deg, rgba(10, 10, 13, 0.99) 0%, rgba(20, 20, 25, 0.98) 100%);
+    border-top: 1px solid rgba(200, 162, 74, 0.18);
+    box-shadow:
+      inset 0 12px 24px rgba(0, 0, 0, 0.94),
+      inset 0 -8px 24px rgba(58, 52, 42, 0.22),
+      inset 0 8px 24px -12px rgba(200, 162, 74, 0.2);
+  }
+
+  /* 24dp sunken modal shell */
+  .neu-modal {
+    background: linear-gradient(145deg, #0d0d11 0%, #19191f 100%);
+    border: 1px solid rgba(200, 162, 74, 0.18);
+    box-shadow: var(--neu-sunken-24-modal);
+  }
+
+  /* 24dp sunken input class for explicit application alongside base rule */
+  .neu-input {
+    background: linear-gradient(145deg, #0b0b0f 0%, #17171d 100%);
+    border: 1px solid rgba(200, 162, 74, 0.16);
+    box-shadow: var(--neu-sunken-24-control);
   }
 }
 

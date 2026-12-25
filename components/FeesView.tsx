@@ -41,6 +41,7 @@ interface FeesViewProps {
     notes?: string;
   }) => void;
   onUpdateStudentDefaultFee: (studentId: string, monthlyFee: number) => void;
+  initialStatusFilter?: 'all' | FeeStatus;
 }
 
 const STATUS_FILTERS: Array<{id: 'all' | FeeStatus; label: string}> = [
@@ -63,9 +64,12 @@ export function FeesView({
   data,
   onUpsertFee,
   onUpdateStudentDefaultFee,
+  initialStatusFilter = 'all',
 }: FeesViewProps) {
   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonthKey());
-  const [statusFilter, setStatusFilter] = useState<'all' | FeeStatus>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | FeeStatus>(
+    initialStatusFilter
+  );
   const [searchQuery, setSearchQuery] = useState('');
   const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
 
@@ -213,22 +217,22 @@ export function FeesView({
       {/* Month Switcher & Summary Strip */}
       <div className="lux-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setSelectedMonth((m) => shiftMonth(m, -1))}
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-stone-200 transition-colors"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl neu-btn text-stone-200"
               aria-label="Previous month"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <div className="px-4 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 text-sm font-semibold text-stone-100 min-w-[165px] text-center">
+            <div className="px-4 py-2 rounded-xl neu-chip text-sm font-semibold text-stone-100 min-w-[165px] text-center">
               {formatMonthLabel(selectedMonth)}
             </div>
             <button
               type="button"
               onClick={() => setSelectedMonth((m) => shiftMonth(m, 1))}
-              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-stone-200 transition-colors"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl neu-btn text-stone-200"
               aria-label="Next month"
             >
               <ChevronRight className="w-4 h-4" />
@@ -248,12 +252,21 @@ export function FeesView({
                 {formatCurrency(totals.collected, data.settings.currencySymbol)}
               </p>
             </div>
-            <div>
+            <button
+              type="button"
+              onClick={() => {
+                setStatusFilter('pending');
+                document
+                  .getElementById('fee-student-list')
+                  ?.scrollIntoView({behavior: 'smooth', block: 'start'});
+              }}
+              className="text-left cursor-pointer"
+            >
               <p className="text-xs text-stone-400">Pending</p>
-              <p className="text-sm sm:text-base font-semibold font-mono tabular-nums text-amber-300">
+              <p className="text-sm sm:text-base font-semibold font-mono tabular-nums text-[#66101F]">
                 {formatCurrency(totals.pending, data.settings.currencySymbol)}
               </p>
-            </div>
+            </button>
           </div>
         </div>
 
@@ -264,9 +277,9 @@ export function FeesView({
               {totals.pct}% collected
             </span>
           </div>
-          <div className="w-full h-2.5 bg-[#0C0C0F] rounded-full overflow-hidden border border-[#C8A24A]/20">
+          <div className="w-full h-3 neu-subcard rounded-full overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-[#B89038] to-[#E2C374] transition-all"
+              className="h-full rounded-full bg-gradient-to-r from-[#B89038] to-[#E2C374] transition-all"
               style={{width: `${Math.min(100, totals.pct)}%`}}
             />
           </div>
@@ -275,16 +288,16 @@ export function FeesView({
 
       {/* Filters & Search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 bg-[#0C0C0F] border border-[#C8A24A]/20 rounded-xl overflow-x-auto">
+        <div className="flex items-center gap-2 overflow-x-auto py-1 px-0.5">
           {STATUS_FILTERS.map((f) => (
             <button
               key={f.id}
               type="button"
               onClick={() => setStatusFilter(f.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+              className={`px-3.5 py-2 rounded-xl text-xs whitespace-nowrap ${
                 statusFilter === f.id
                   ? 'lux-btn-primary text-[#120F08] font-semibold'
-                  : 'font-medium text-stone-400 hover:text-stone-100'
+                  : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
               }`}
             >
               {f.label}
@@ -293,13 +306,13 @@ export function FeesView({
         </div>
 
         <div className="relative max-w-sm w-full">
-          <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search student or parent phone..."
-            className="w-full pl-10 pr-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+            className="w-full pl-10 pr-3.5 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-sm text-stone-100 placeholder:text-stone-500"
           />
         </div>
       </div>
@@ -318,7 +331,7 @@ export function FeesView({
           <p className="text-sm text-stone-300">No fee records match this filter.</p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div id="fee-student-list" className="space-y-3 scroll-mt-20">
           {filteredRows.map((row) => {
             const isEditing = editingStudentId === row.student.id;
             const waPhone = sanitizePhoneForWhatsApp(row.student.parentPhone);
@@ -390,7 +403,7 @@ export function FeesView({
                       onClick={() =>
                         isEditing ? setEditingStudentId(null) : openEditor(row)
                       }
-                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-200 inline-flex items-center gap-1.5 transition-colors"
+                      className="min-h-[40px] px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-stone-200 inline-flex items-center gap-1.5"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
                       <span>{isEditing ? 'Close' : 'Edit Fee'}</span>
@@ -401,7 +414,7 @@ export function FeesView({
                         href={getWhatsAppHref(row)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#C8A24A]/12 hover:bg-[#C8A24A]/22 border border-[#C8A24A]/35 text-xs font-medium text-[#E8CF88] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                        className="min-h-[40px] px-3 py-1.5 rounded-xl neu-btn-active text-xs font-medium text-[#E8CF88] inline-flex items-center gap-1.5 whitespace-nowrap"
                         title={`Send ${row.status === 'paid' ? 'Receipt' : 'Fee Reminder'} to ${row.student.parentPhone}`}
                       >
                         <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
@@ -523,7 +536,7 @@ export function FeesView({
                       <button
                         type="button"
                         onClick={() => setEditingStudentId(null)}
-                        className="px-3.5 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-300"
+                        className="px-3.5 py-2 rounded-xl neu-btn text-xs font-medium text-stone-300"
                       >
                         Cancel
                       </button>

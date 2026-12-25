@@ -437,7 +437,7 @@ export function MarksView({
                   setEditingStudentId(null);
                   setBulkSavedMsg('');
                 }}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm font-medium text-stone-100"
+                className="w-full px-3.5 py-2.5 rounded-xl neu-input text-sm font-medium text-stone-100"
               >
                 {data.exams.map((exam) => (
                   <option key={exam.id} value={exam.id}>
@@ -463,7 +463,7 @@ export function MarksView({
               <button
                 type="button"
                 onClick={() => setShowNewExamForm((v) => !v)}
-                className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs sm:text-sm font-medium text-stone-200 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                className="min-h-[42px] px-3.5 py-2 rounded-xl neu-btn text-xs sm:text-sm font-medium text-stone-200 inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" />
                 <span>New Exam</span>
@@ -473,7 +473,7 @@ export function MarksView({
                 <button
                   type="button"
                   onClick={() => onDeleteExam(activeExam.id)}
-                  className="min-h-[42px] px-3 py-2 rounded-xl bg-[#141419] hover:bg-rose-950/60 border border-[#C8A24A]/20 hover:border-rose-500/40 text-stone-400 hover:text-rose-400 transition-colors"
+                  className="min-h-[42px] px-3 py-2 rounded-xl neu-btn hover:border-rose-500/40 text-stone-400 hover:text-rose-400"
                   title="Delete selected exam"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -483,14 +483,14 @@ export function MarksView({
           </div>
 
           {/* View Mode Switcher */}
-          <div className="flex items-center gap-1 p-1 bg-[#0C0C0F] border border-[#C8A24A]/20 rounded-xl self-start lg:self-auto">
+          <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
             <button
               type="button"
               onClick={() => setMode('bulk')}
-              className={`px-3.5 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
+              className={`px-3.5 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
                 mode === 'bulk'
                   ? 'lux-btn-primary text-[#120F08] font-semibold'
-                  : 'font-medium text-stone-400 hover:text-stone-100'
+                  : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
               }`}
             >
               <ListChecks className="w-3.5 h-3.5" />
@@ -499,10 +499,10 @@ export function MarksView({
             <button
               type="button"
               onClick={() => setMode('cards')}
-              className={`px-3.5 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
+              className={`px-3.5 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
                 mode === 'cards'
                   ? 'lux-btn-primary text-[#120F08] font-semibold'
-                  : 'font-medium text-stone-400 hover:text-stone-100'
+                  : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
               }`}
             >
               <Award className="w-3.5 h-3.5" />
@@ -528,7 +528,7 @@ export function MarksView({
               value={newExamTitle}
               onChange={(e) => setNewExamTitle(e.target.value)}
               placeholder="e.g. Monthly Test — December 2026"
-              className="w-full px-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+              className="w-full px-3.5 py-2 rounded-xl neu-input text-sm text-stone-100 placeholder:text-stone-500"
             />
           </div>
           <div>
@@ -539,7 +539,7 @@ export function MarksView({
               type="date"
               value={newExamDate}
               onChange={(e) => setNewExamDate(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono"
+              className="w-full px-3.5 py-2 rounded-xl neu-input text-sm text-stone-100 font-mono"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -552,7 +552,7 @@ export function MarksView({
             <button
               type="button"
               onClick={() => setShowNewExamForm(false)}
-              className="p-2 rounded-xl bg-[#141419] border border-[#C8A24A]/20 text-stone-300"
+              className="p-2 rounded-xl neu-btn text-stone-300"
               aria-label="Cancel new exam"
             >
               <X className="w-4 h-4" />
@@ -574,7 +574,7 @@ export function MarksView({
         /* BULK SUBJECT + CLASS MARKS ENTRY LIST */
         <div className="lux-card rounded-2xl overflow-hidden">
           {/* Top of List: Subjects + Class Filter */}
-          <div className="p-4 sm:p-5 border-b border-[#C8A24A]/15 space-y-4 bg-[#0B0B0E]/80">
+          <div className="p-4 sm:p-5 border-b border-[#C8A24A]/15 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-semibold text-stone-100">
@@ -611,7 +611,7 @@ export function MarksView({
                       className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap ${
                         active
                           ? 'lux-btn-primary text-[#120F08] font-semibold'
-                          : 'font-medium bg-[#141419] text-stone-300 hover:bg-[#1C1C23] border border-[#C8A24A]/20'
+                          : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
                       }`}
                     >
                       {subName}
@@ -636,7 +636,7 @@ export function MarksView({
                   <select
                     value={classFilter}
                     onChange={(e) => setClassFilter(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-xs sm:text-sm text-stone-100"
+                    className="w-full px-3 py-2 rounded-xl neu-input text-xs sm:text-sm text-stone-100"
                   >
                     <option value="all">
                       All Classes ({allActiveStudents.length})
@@ -654,13 +654,13 @@ export function MarksView({
                     Search Student
                   </label>
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
                     <input
                       type="text"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Name or Roll No..."
-                      className="w-full pl-8 pr-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
+                      className="w-full pl-8 pr-3 py-2 rounded-xl neu-input text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
                     />
                   </div>
                 </div>
@@ -669,18 +669,18 @@ export function MarksView({
                   <label className="block text-[11px] text-stone-400 mb-1">
                     Max Marks ({activeSubjectName})
                   </label>
-                  <div className="flex gap-1.5">
+                  <div className="flex gap-2">
                     <input
                       type="number"
                       min={1}
                       value={defaultMaxMarks}
                       onChange={(e) => setDefaultMaxMarks(e.target.value)}
-                      className="w-20 px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-xs sm:text-sm text-stone-100 font-mono"
+                      className="w-20 px-3 py-2 rounded-xl neu-input text-xs sm:text-sm text-stone-100 font-mono"
                     />
                     <button
                       type="button"
                       onClick={handleApplyMaxToClassList}
-                      className="flex-1 px-2.5 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-200 whitespace-nowrap transition-colors"
+                      className="flex-1 px-2.5 py-2 rounded-xl neu-btn text-xs font-medium text-stone-200 whitespace-nowrap"
                     >
                       Apply to All
                     </button>
@@ -691,18 +691,18 @@ export function MarksView({
                   <label className="block text-[11px] text-stone-400 mb-1">
                     Or Another Subject
                   </label>
-                  <div className="flex gap-1.5">
+                  <div className="flex gap-2">
                     <input
                       type="text"
                       value={customSubjectInput}
                       onChange={(e) => setCustomSubjectInput(e.target.value)}
                       placeholder="Subject name..."
-                      className="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
+                      className="flex-1 min-w-0 px-3 py-2 rounded-xl neu-input text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
                     />
                     <button
                       type="button"
                       onClick={handleAddCustomSubjectChip}
-                      className="px-3 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-100 whitespace-nowrap transition-colors"
+                      className="px-3 py-2 rounded-xl neu-btn text-xs font-medium text-stone-100 whitespace-nowrap"
                     >
                       Use
                     </button>
@@ -730,7 +730,7 @@ export function MarksView({
             </div>
 
             {bulkSavedMsg && (
-              <div className="p-3 rounded-lg bg-emerald-950/50 border border-emerald-500/40 text-xs sm:text-sm text-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="p-3.5 rounded-xl neu-subcard border-emerald-500/35 text-xs sm:text-sm text-emerald-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2">
                   <Check className="w-4 h-4 shrink-0" />
                   <span>{bulkSavedMsg}</span>
@@ -755,21 +755,21 @@ export function MarksView({
             </div>
           ) : (
             <>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto p-3 sm:p-4">
+                <table className="w-full text-left border-separate border-spacing-y-2">
                   <thead>
-                    <tr className="border-b border-[#C8A24A]/15 text-xs font-medium text-stone-400 bg-[#0B0B0E]">
-                      <th className="py-3 px-4">Roll No</th>
-                      <th className="py-3 px-4">Student &amp; Class</th>
-                      <th className="py-3 px-4">
+                    <tr className="text-xs font-medium text-stone-400">
+                      <th className="py-2 px-4">Roll No</th>
+                      <th className="py-2 px-4">Student &amp; Class</th>
+                      <th className="py-2 px-4">
                         Obtained ({activeSubjectName})
                       </th>
-                      <th className="py-3 px-4">Max Marks</th>
-                      <th className="py-3 px-4 text-right">% / Grade</th>
-                      <th className="py-3 px-4 text-right">Result Card</th>
+                      <th className="py-2 px-4">Max Marks</th>
+                      <th className="py-2 px-4 text-right">% / Grade</th>
+                      <th className="py-2 px-4 text-right">Result Card</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#C8A24A]/10">
+                  <tbody>
                     {filteredStudents.map((student) => {
                       const rowVal = getRowValues(student);
                       const maxNum = Math.max(1, Number(rowVal.max) || 100);
@@ -787,9 +787,9 @@ export function MarksView({
                       return (
                         <tr
                           key={student.id}
-                          className="hover:bg-[#19191F] transition-colors"
+                          className="neu-subcard rounded-xl transition-transform hover:translate-y-0.5"
                         >
-                          <td className="py-3 px-4 font-mono text-xs text-stone-400 whitespace-nowrap">
+                          <td className="py-3 px-4 rounded-l-xl font-mono text-xs text-stone-400 whitespace-nowrap">
                             {student.rollNo}
                           </td>
                           <td className="py-3 px-4">
@@ -821,10 +821,8 @@ export function MarksView({
                               }
                               placeholder="Enter marks"
                               aria-label={`Obtained ${activeSubjectName} marks for ${student.name}`}
-                              className={`w-28 sm:w-32 px-3 py-2 rounded-xl bg-[#0C0C0F] border focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono tabular-nums placeholder:text-stone-600 ${
-                                rowVal.isDirty
-                                  ? 'border-[#DFC070]'
-                                  : 'border-[#C8A24A]/20'
+                              className={`w-28 sm:w-32 px-3 py-2 rounded-xl neu-input text-sm text-stone-100 font-mono tabular-nums placeholder:text-stone-600 ${
+                                rowVal.isDirty ? '!border-[#DFC070]' : ''
                               }`}
                             />
                           </td>
@@ -841,7 +839,7 @@ export function MarksView({
                                 )
                               }
                               aria-label={`Max ${activeSubjectName} marks for ${student.name}`}
-                              className="w-20 sm:w-24 px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono tabular-nums"
+                              className="w-20 sm:w-24 px-3 py-2 rounded-xl neu-input text-sm text-stone-100 font-mono tabular-nums"
                             />
                           </td>
                           <td className="py-3 px-4 text-right font-mono tabular-nums text-xs whitespace-nowrap">
@@ -857,14 +855,14 @@ export function MarksView({
                               <span className="text-stone-500">Not entered</span>
                             )}
                           </td>
-                          <td className="py-3 px-4 text-right whitespace-nowrap">
+                          <td className="py-3 px-4 rounded-r-xl text-right whitespace-nowrap">
                             {activeExam && (
                               <button
                                 type="button"
                                 onClick={() =>
                                   onOpenResultCard(student, activeExam.id)
                                 }
-                                className="min-h-[36px] px-3 py-1.5 rounded-xl bg-[#141419] hover:bg-[#C8A24A] border border-[#C8A24A]/25 hover:border-[#E2C374] text-xs font-medium text-stone-200 hover:text-[#120F08] inline-flex items-center gap-1.5 transition-colors"
+                                className="min-h-[36px] px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-stone-200 hover:text-[#DFC070] inline-flex items-center gap-1.5"
                               >
                                 <Award className="w-3.5 h-3.5" />
                                 <span>Card</span>
@@ -878,7 +876,7 @@ export function MarksView({
                 </table>
               </div>
 
-              <div className="p-4 sm:p-5 border-t border-[#C8A24A]/15 bg-[#0B0B0E]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 border-t border-[#C8A24A]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs text-stone-400">
                   Tip: Use <span className="font-mono text-stone-300">Tab</span>{' '}
                   to jump rapidly from student to student, then save once.
@@ -903,7 +901,7 @@ export function MarksView({
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
               aria-label="Filter by class"
-              className="px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-200"
+              className="px-3.5 py-2.5 rounded-xl neu-input text-sm text-stone-200"
             >
               <option value="all">
                 All Classes ({allActiveStudents.length})
@@ -916,13 +914,13 @@ export function MarksView({
             </select>
 
             <div className="relative flex-1 max-w-sm">
-              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search student..."
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl neu-input text-sm text-stone-100 placeholder:text-stone-500"
               />
             </div>
           </div>
@@ -1006,7 +1004,7 @@ export function MarksView({
                               ? setEditingStudentId(null)
                               : startEditingStudent(student)
                           }
-                          className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-100 inline-flex items-center gap-1.5 transition-colors"
+                          className="min-h-[40px] px-3.5 py-2 rounded-xl neu-btn text-xs font-medium text-stone-100 inline-flex items-center gap-1.5"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                           <span>
@@ -1039,20 +1037,20 @@ export function MarksView({
                     )}
 
                     {isEditing && (
-                      <div className="p-4 sm:p-5 bg-[#0B0B0E]/90 border-t border-[#C8A24A]/15 space-y-4">
+                      <div className="p-4 sm:p-5 border-t border-[#C8A24A]/15 space-y-4">
                         <div className="overflow-x-auto">
-                          <table className="w-full text-left border-collapse">
+                          <table className="w-full text-left border-separate border-spacing-y-2">
                             <thead>
-                              <tr className="border-b border-[#C8A24A]/15 text-xs text-stone-400">
-                                <th className="py-2 pr-4">Subject</th>
-                                <th className="py-2 px-3 w-28">Obtained</th>
-                                <th className="py-2 px-3 w-28">Max Marks</th>
-                                <th className="py-2 pl-3 text-right w-28">
+                              <tr className="text-xs text-stone-400">
+                                <th className="py-1.5 px-4">Subject</th>
+                                <th className="py-1.5 px-3 w-28">Obtained</th>
+                                <th className="py-1.5 px-3 w-28">Max Marks</th>
+                                <th className="py-1.5 px-4 text-right w-28">
                                   % / Grade
                                 </th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-[#C8A24A]/10">
+                            <tbody>
                               {draftEntries.map((entry, idx) => {
                                 const max = Math.max(1, Number(entry.maxMarks) || 100);
                                 const obt = Math.max(
@@ -1065,8 +1063,8 @@ export function MarksView({
                                   data.settings.passingPercentage
                                 );
                                 return (
-                                  <tr key={entry.subjectId}>
-                                    <td className="py-2.5 pr-4 text-sm font-medium text-stone-200">
+                                  <tr key={entry.subjectId} className="neu-subcard rounded-xl">
+                                    <td className="py-2.5 px-4 rounded-l-xl text-sm font-medium text-stone-200">
                                       {entry.subjectName}
                                     </td>
                                     <td className="py-2.5 px-3">
@@ -1085,7 +1083,7 @@ export function MarksView({
                                             )
                                           );
                                         }}
-                                        className="w-24 px-2.5 py-1.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono tabular-nums"
+                                        className="w-24 px-2.5 py-1.5 rounded-xl neu-input text-sm text-stone-100 font-mono tabular-nums"
                                       />
                                     </td>
                                     <td className="py-2.5 px-3">
@@ -1103,10 +1101,10 @@ export function MarksView({
                                             )
                                           );
                                         }}
-                                        className="w-24 px-2.5 py-1.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono tabular-nums"
+                                        className="w-24 px-2.5 py-1.5 rounded-xl neu-input text-sm text-stone-100 font-mono tabular-nums"
                                       />
                                     </td>
-                                    <td className="py-2.5 pl-3 text-right font-mono tabular-nums text-xs text-stone-300">
+                                    <td className="py-2.5 px-4 rounded-r-xl text-right font-mono tabular-nums text-xs text-stone-300">
                                       {pct.toFixed(0)}% ·{' '}
                                       <span className="text-[#DFC070] font-semibold">
                                         {grade}
@@ -1125,7 +1123,7 @@ export function MarksView({
                             value={quickSubjectName}
                             onChange={(e) => setQuickSubjectName(e.target.value)}
                             placeholder="Add another subject for this student..."
-                            className="flex-1 px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
+                            className="flex-1 px-3 py-2 rounded-xl neu-input text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
                           />
                           <div className="flex gap-2">
                             <input
@@ -1133,20 +1131,20 @@ export function MarksView({
                               min={1}
                               value={quickSubjectMax}
                               onChange={(e) => setQuickSubjectMax(e.target.value)}
-                              className="w-20 px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-xs sm:text-sm text-stone-100 font-mono"
+                              className="w-20 px-3 py-2 rounded-xl neu-input text-xs sm:text-sm text-stone-100 font-mono"
                               title="Max Marks"
                             />
                             <button
                               type="button"
                               onClick={() => handleAddQuickSubject(student.id)}
-                              className="px-3.5 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-200 whitespace-nowrap"
+                              className="px-3.5 py-2 rounded-xl neu-btn text-xs font-medium text-stone-200 whitespace-nowrap"
                             >
                               + Add Subject
                             </button>
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end pt-2 border-t border-[#C8A24A]/15">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end pt-3 border-t border-[#C8A24A]/15">
                           <div>
                             <label className="block text-xs text-stone-400 mb-1">
                               Tutor Remarks (shown on Result Card)
@@ -1159,12 +1157,12 @@ export function MarksView({
                                 draftTotals.pct,
                                 data.settings.passingPercentage
                               )}
-                              className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+                              className="w-full px-3 py-2 rounded-xl neu-input text-sm text-stone-100 placeholder:text-stone-500"
                             />
                           </div>
 
-                          <div className="flex flex-wrap items-center justify-between md:justify-end gap-4">
-                            <div className="text-left md:text-right">
+                          <div className="flex flex-wrap items-center justify-between md:justify-end gap-3">
+                            <div className="text-left md:text-right neu-subcard rounded-xl px-3.5 py-2">
                               <p className="text-xs text-stone-400">Live Total</p>
                               <p className="text-sm font-semibold font-mono tabular-nums text-stone-100">
                                 {draftTotals.obtained} / {draftTotals.max} (
@@ -1176,7 +1174,7 @@ export function MarksView({
                               <button
                                 type="button"
                                 onClick={() => setEditingStudentId(null)}
-                                className="px-3.5 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-300"
+                                className="px-3.5 py-2 rounded-xl neu-btn text-xs font-medium text-stone-300"
                               >
                                 Cancel
                               </button>

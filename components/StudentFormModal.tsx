@@ -168,7 +168,7 @@ function StudentFormInner({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-2xl lux-card rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col overflow-hidden"
+        className="w-full sm:max-w-2xl neu-modal rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between">
@@ -183,7 +183,7 @@ function StudentFormInner({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-stone-400 hover:text-stone-100 hover:bg-[#1C1C23] transition-colors"
+            className="min-h-[40px] min-w-[40px] rounded-xl neu-btn flex items-center justify-center text-stone-400 hover:text-stone-100"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -192,13 +192,13 @@ function StudentFormInner({
 
         <form onSubmit={handleSubmit} className="overflow-y-auto p-5 space-y-5">
           {error && (
-            <div className="p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-xs sm:text-sm text-rose-300">
+            <div className="p-3.5 rounded-xl neu-subcard border-rose-500/40 text-xs sm:text-sm text-rose-300">
               {error}
             </div>
           )}
 
           {/* Step 1: Parent Phone Number (Required First) */}
-          <div className="p-4 rounded-xl bg-gradient-to-br from-[#C8A24A]/14 to-[#12110E] border border-[#C8A24A]/35 space-y-2">
+          <div className="p-4 rounded-2xl neu-subcard border-[#C8A24A]/30 space-y-2">
             <label
               htmlFor="student-parent-phone"
               className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#E8CF88]"
@@ -340,7 +340,7 @@ function StudentFormInner({
               </span>
             </div>
 
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-2">
               {PRESET_SUBJECTS.map((subName) => {
                 const selected = subjects.some(
                   (s) => s.name.toLowerCase() === subName.toLowerCase()
@@ -350,10 +350,10 @@ function StudentFormInner({
                     key={subName}
                     type="button"
                     onClick={() => togglePresetSubject(subName)}
-                    className={`px-3 py-1.5 rounded-xl text-xs transition-all ${
+                    className={`px-3.5 py-1.5 rounded-xl text-xs ${
                       selected
                         ? 'lux-btn-primary text-[#120F08] font-semibold'
-                        : 'font-medium bg-[#141419] text-stone-300 hover:bg-[#1C1C23] border border-[#C8A24A]/20'
+                        : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
                     }`}
                   >
                     {subName}
@@ -362,13 +362,13 @@ function StudentFormInner({
               })}
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-2">
+            <div className="flex flex-col sm:flex-row gap-2.5">
               <input
                 type="text"
                 value={customSubjectName}
                 onChange={(e) => setCustomSubjectName(e.target.value)}
                 placeholder="Add custom subject name..."
-                className="flex-1 px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
+                className="flex-1 px-3.5 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
               />
               <div className="flex gap-2">
                 <input
@@ -377,13 +377,13 @@ function StudentFormInner({
                   value={customSubjectMax}
                   onChange={(e) => setCustomSubjectMax(e.target.value)}
                   placeholder="Max"
-                  className="w-24 px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-xs sm:text-sm text-stone-100 font-mono"
+                  className="w-24 px-3 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-xs sm:text-sm text-stone-100 font-mono"
                   title="Maximum marks"
                 />
                 <button
                   type="button"
                   onClick={handleAddCustomSubject}
-                  className="px-3.5 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-100 inline-flex items-center gap-1.5 whitespace-nowrap"
+                  className="px-3.5 py-2 rounded-xl neu-btn text-xs font-medium text-stone-100 inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Subject</span>
@@ -392,11 +392,11 @@ function StudentFormInner({
             </div>
 
             {subjects.length > 0 && (
-              <div className="divide-y divide-[#C8A24A]/10 rounded-xl border border-[#C8A24A]/20 bg-[#0C0C0F]">
+              <div className="space-y-2">
                 {subjects.map((sub) => (
                   <div
                     key={sub.id}
-                    className="px-3.5 py-2 flex items-center justify-between gap-3"
+                    className="px-3.5 py-2.5 rounded-xl neu-subcard flex items-center justify-between gap-3"
                   >
                     <span className="text-xs sm:text-sm text-stone-200 truncate">
                       {sub.name}
@@ -410,12 +410,12 @@ function StudentFormInner({
                         onChange={(e) =>
                           updateSubjectMax(sub.id, Number(e.target.value))
                         }
-                        className="w-16 px-2 py-1 rounded-lg bg-[#141419] border border-[#C8A24A]/20 text-xs text-stone-100 font-mono text-right"
+                        className="w-16 px-2 py-1 rounded-xl neu-input border border-[#C8A24A]/20 text-xs text-stone-100 font-mono text-right"
                       />
                       <button
                         type="button"
                         onClick={() => removeSubject(sub.id)}
-                        className="p-1.5 text-stone-400 hover:text-rose-400 transition-colors"
+                        className="p-1.5 rounded-lg neu-btn text-stone-400 hover:text-rose-400"
                         aria-label={`Remove ${sub.name}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -466,7 +466,7 @@ function StudentFormInner({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs sm:text-sm font-medium text-stone-300 transition-colors"
+              className="px-4 py-2.5 rounded-xl neu-btn text-xs sm:text-sm font-medium text-stone-300"
             >
               Cancel
             </button>

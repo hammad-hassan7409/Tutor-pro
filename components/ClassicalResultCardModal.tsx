@@ -123,7 +123,7 @@ function ClassicalResultCardInner({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-4xl lux-card rounded-t-2xl sm:rounded-2xl max-h-[94vh] flex flex-col overflow-hidden"
+        className="w-full sm:max-w-4xl neu-modal rounded-t-2xl sm:rounded-2xl max-h-[94vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header & Share Controls */}
@@ -147,7 +147,7 @@ function ClassicalResultCardInner({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => onSaveRemark(exam.id, student.id, remarkInput)}
-                className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-medium text-white inline-flex items-center gap-1.5 whitespace-nowrap shadow-[0_6px_16px_-6px_rgba(16,185,129,0.55)] transition-colors"
+                className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-medium text-white inline-flex items-center gap-1.5 whitespace-nowrap shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)] transition-transform hover:translate-y-0.5"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>Send WhatsApp to Parent</span>
@@ -157,7 +157,7 @@ function ClassicalResultCardInner({
             <button
               type="button"
               onClick={handleShareSMS}
-              className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-200 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+              className="min-h-[38px] px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-stone-200 inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <MessageSquare className="w-3.5 h-3.5" />
               <span>SMS</span>
@@ -166,7 +166,7 @@ function ClassicalResultCardInner({
             <button
               type="button"
               onClick={handleCopy}
-              className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-200 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+              className="min-h-[38px] px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-stone-200 inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               {copied ? (
                 <>
@@ -193,7 +193,7 @@ function ClassicalResultCardInner({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-xl text-stone-400 hover:text-stone-100 hover:bg-[#1C1C23] ml-auto sm:ml-0 transition-colors"
+              className="min-h-[38px] min-w-[38px] rounded-xl neu-btn flex items-center justify-center text-stone-400 hover:text-stone-100 ml-auto sm:ml-0"
               aria-label="Close result card"
             >
               <X className="w-5 h-5" />
@@ -202,7 +202,7 @@ function ClassicalResultCardInner({
         </div>
 
         {/* Editable Remark Bar */}
-        <div className="px-4 sm:px-6 py-2.5 bg-[#0B0B0E] border-b border-[#C8A24A]/15 flex flex-col sm:flex-row sm:items-center gap-2">
+        <div className="px-4 sm:px-6 py-3 bg-[#0B0B0E] border-b border-[#C8A24A]/15 flex flex-col sm:flex-row sm:items-center gap-2.5">
           <label
             htmlFor="result-card-remark"
             className="text-xs font-medium text-stone-400 whitespace-nowrap"
@@ -215,7 +215,7 @@ function ClassicalResultCardInner({
             value={remarkInput}
             onChange={(e) => setRemarkInput(e.target.value)}
             onBlur={() => onSaveRemark(exam.id, student.id, remarkInput)}
-            className="flex-1 px-3 py-1.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-xs sm:text-sm text-stone-100"
+            className="flex-1 px-3.5 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-xs sm:text-sm text-stone-100"
             placeholder="Enter remarks to display on the classical result card..."
           />
         </div>
@@ -224,7 +224,7 @@ function ClassicalResultCardInner({
         <div className="overflow-y-auto p-4 sm:p-6 bg-[#060608]">
           <div
             id="classical-result-card-printable"
-            className="bg-white text-stone-900 max-w-3xl mx-auto p-4 sm:p-8 shadow-2xl border-2 border-[#8B6B23]"
+            className="bg-white text-stone-900 max-w-3xl mx-auto p-4 sm:p-8 shadow-[inset_10px_10px_24px_rgba(120,96,42,0.18),inset_-10px_-10px_24px_rgba(139,107,35,0.12)] border-2 border-[#8B6B23]"
           >
             <div className="border border-stone-300 p-4 sm:p-6 space-y-6">
               {/* Top Classical Academy Header */}

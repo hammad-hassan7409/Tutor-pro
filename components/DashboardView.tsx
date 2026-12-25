@@ -51,6 +51,7 @@ interface DashboardViewProps {
   onOpenResultCard: (student: Student, examId: string) => void;
   onSetAttendance: (date: string, studentId: string, status: AttendanceStatus) => void;
   onOpenStudentProgress: (studentId: string | null) => void;
+  onOpenPendingFees?: () => void;
 }
 
 export function DashboardView({
@@ -62,6 +63,7 @@ export function DashboardView({
   onOpenResultCard,
   onSetAttendance,
   onOpenStudentProgress,
+  onOpenPendingFees,
 }: DashboardViewProps) {
   const currentMonth = getCurrentMonthKey();
   const today = getTodayDateKey();
@@ -168,7 +170,7 @@ export function DashboardView({
     return (
       <div className="space-y-6">
         <section className="lux-card rounded-2xl p-6 sm:p-10 text-center max-w-2xl mx-auto mt-6">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#C8A24A]/25 to-[#141418] border border-[#C8A24A]/35 flex items-center justify-center mx-auto mb-4 shadow-[0_0_25px_-5px_rgba(200,162,74,0.35)]">
+          <div className="w-12 h-12 rounded-xl neu-icon-tile flex items-center justify-center mx-auto mb-4">
             <Users className="w-6 h-6 text-[#DFC070]" />
           </div>
           <h2 className="text-xl sm:text-2xl font-semibold text-stone-100 text-balance">
@@ -191,7 +193,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={onLoadSampleData}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/25 text-stone-200 text-sm font-medium transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl neu-btn text-stone-200 text-sm font-medium"
             >
               <FileSpreadsheet className="w-4 h-4 text-[#DFC070]" />
               <span>Load Sample Batch (4 Students)</span>
@@ -216,9 +218,9 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onOpenStudentProgress(null)}
-            className="flex items-center gap-3 p-4 rounded-xl lux-card-interactive border-[#C8A24A]/35 text-left min-h-[70px]"
+            className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive border-[#C8A24A]/30 text-left min-h-[72px]"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C8A24A]/25 to-[#141418] border border-[#C8A24A]/40 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
               <BarChart3 className="w-5 h-5 text-[#E8CF88]" />
             </div>
             <div className="min-w-0">
@@ -236,9 +238,9 @@ export function DashboardView({
           <button
             type="button"
             onClick={onOpenAddStudent}
-            className="flex items-center gap-3 p-4 rounded-xl lux-card-interactive text-left min-h-[70px]"
+            className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive text-left min-h-[72px]"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C8A24A]/18 to-[#141418] border border-[#C8A24A]/25 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
               <UserPlus className="w-5 h-5 text-[#DFC070]" />
             </div>
             <div className="min-w-0">
@@ -250,9 +252,9 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('fees')}
-            className="flex items-center gap-3 p-4 rounded-xl lux-card-interactive text-left min-h-[70px]"
+            className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive text-left min-h-[72px]"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C8A24A]/18 to-[#141418] border border-[#C8A24A]/25 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
               <CreditCard className="w-5 h-5 text-[#DFC070]" />
             </div>
             <div className="min-w-0">
@@ -266,9 +268,9 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('marks')}
-            className="flex items-center gap-3 p-4 rounded-xl lux-card-interactive text-left min-h-[70px]"
+            className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive text-left min-h-[72px]"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C8A24A]/18 to-[#141418] border border-[#C8A24A]/25 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
               <BookOpenCheck className="w-5 h-5 text-[#DFC070]" />
             </div>
             <div className="min-w-0">
@@ -280,9 +282,9 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onNavigate('attendance')}
-            className="flex items-center gap-3 p-4 rounded-xl lux-card-interactive text-left min-h-[70px]"
+            className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive text-left min-h-[72px]"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C8A24A]/18 to-[#141418] border border-[#C8A24A]/25 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
               <CalendarCheck className="w-5 h-5 text-[#DFC070]" />
             </div>
             <div className="min-w-0">
@@ -295,9 +297,11 @@ export function DashboardView({
         </div>
 
         {decliningStudents.length > 0 && (
-          <div className="mt-4 p-3.5 rounded-xl bg-rose-950/35 border border-rose-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="mt-4 p-4 rounded-2xl lux-card bg-rose-950/25 border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs sm:text-sm text-rose-200">
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+              <div className="w-8 h-8 rounded-xl neu-icon-tile border-rose-500/30 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-4 h-4 text-rose-400" />
+              </div>
               <span>
                 <strong className="text-rose-300">Attention:</strong>{' '}
                 {decliningStudents.map((r) => r.student.name).join(', ')}{' '}
@@ -311,7 +315,7 @@ export function DashboardView({
                   key={r.student.id}
                   type="button"
                   onClick={() => onOpenStudentProgress(r.student.id)}
-                  className="px-3 py-1.5 rounded-lg bg-[#141418] hover:bg-rose-950/60 border border-rose-500/40 text-xs font-medium text-stone-100 whitespace-nowrap"
+                  className="px-3.5 py-1.5 rounded-xl neu-btn border-rose-500/30 text-xs font-medium text-stone-100 whitespace-nowrap"
                 >
                   Inspect {r.student.name.split(' ')[0]}
                 </button>
@@ -324,9 +328,9 @@ export function DashboardView({
       {/* 4-Column KPI Strip */}
       <section
         aria-label="Key metrics"
-        className="grid grid-cols-2 lg:grid-cols-4 gap-3.5"
+        className="grid grid-cols-2 lg:grid-cols-4 gap-4"
       >
-        <div className="p-4 sm:p-5 rounded-xl lux-card">
+        <div className="p-4 sm:p-5 rounded-2xl lux-card">
           <p className="text-xs text-stone-400">Active Students</p>
           <p className="text-2xl font-bold text-stone-100 mt-1.5 font-mono tabular-nums">
             {activeStudents.length}
@@ -336,7 +340,7 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-xl lux-card">
+        <div className="p-4 sm:p-5 rounded-2xl lux-card">
           <p className="text-xs text-stone-400">Collected ({formatMonthLabel(currentMonth).split(' ')[0]})</p>
           <p className="text-2xl font-bold text-emerald-400 mt-1.5 font-mono tabular-nums">
             {formatCurrency(totalCollected, data.settings.currencySymbol)}
@@ -346,17 +350,23 @@ export function DashboardView({
           </p>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-xl lux-card">
+        <button
+          type="button"
+          onClick={() =>
+            onOpenPendingFees ? onOpenPendingFees() : onNavigate('fees')
+          }
+          className="p-4 sm:p-5 rounded-2xl lux-card-interactive text-left w-full cursor-pointer"
+        >
           <p className="text-xs text-stone-400">Pending Fee Balance</p>
-          <p className="text-2xl font-bold text-amber-300 mt-1.5 font-mono tabular-nums">
+          <p className="text-2xl font-bold text-[#66101F] mt-1.5 font-mono tabular-nums">
             {formatCurrency(totalPending, data.settings.currencySymbol)}
           </p>
           <p className="text-xs text-stone-400 mt-1">
             {unpaidRows.length} student{unpaidRows.length === 1 ? '' : 's'} with dues
           </p>
-        </div>
+        </button>
 
-        <div className="p-4 sm:p-5 rounded-xl lux-card">
+        <div className="p-4 sm:p-5 rounded-2xl lux-card">
           <p className="text-xs text-stone-400">Latest Exam Average</p>
           <p className="text-2xl font-bold text-[#DFC070] mt-1.5 font-mono tabular-nums">
             {gradedStudents.length > 0 ? `${avgScore.toFixed(1)}%` : '—'}
@@ -370,7 +380,7 @@ export function DashboardView({
       {/* Main Two-Column Operational Panels */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Pending & Overdue Fees Queue */}
-        <section className="lg:col-span-7 lux-card rounded-xl overflow-hidden">
+        <section className="lg:col-span-7 lux-card rounded-2xl overflow-hidden">
           <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-semibold text-stone-100">
@@ -383,7 +393,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onNavigate('fees')}
-              className="text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap"
+              className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap"
             >
               View All Fees
             </button>
@@ -401,11 +411,11 @@ export function DashboardView({
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-[#C8A24A]/10">
+            <div className="p-3.5 space-y-3">
               {unpaidRows.slice(0, 6).map((row) => (
                 <div
                   key={row.student.id}
-                  className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#19191F] transition-colors"
+                  className="px-4 py-3.5 rounded-xl neu-subcard flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -435,7 +445,7 @@ export function DashboardView({
                           href={getFeeReminderHref(row)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="min-h-[36px] px-2.5 py-1.5 rounded-lg bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-200 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                          className="min-h-[36px] px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-stone-200 inline-flex items-center gap-1.5 whitespace-nowrap"
                           title="Send WhatsApp reminder to parent"
                         >
                           <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
@@ -454,7 +464,7 @@ export function DashboardView({
                             method: 'Cash',
                           })
                         }
-                        className="min-h-[36px] px-3.5 py-1.5 rounded-lg lux-btn-primary text-xs font-semibold text-[#120F08] whitespace-nowrap"
+                        className="min-h-[36px] px-3.5 py-1.5 rounded-xl lux-btn-primary text-xs font-semibold text-[#120F08] whitespace-nowrap"
                       >
                         Mark Paid
                       </button>
@@ -469,7 +479,7 @@ export function DashboardView({
         {/* Right: Exam Results & Today's Attendance */}
         <div className="lg:col-span-5 space-y-6">
           {/* Latest Exam Results */}
-          <section className="lux-card rounded-xl overflow-hidden">
+          <section className="lux-card rounded-2xl overflow-hidden">
             <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <h2 className="text-base font-semibold text-stone-100 truncate">
@@ -482,7 +492,7 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={() => onNavigate('marks')}
-                className="text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap shrink-0"
               >
                 Marks Book
               </button>
@@ -500,13 +510,13 @@ export function DashboardView({
                 </button>
               </div>
             ) : (
-              <div className="divide-y divide-[#C8A24A]/10">
+              <div className="p-3.5 space-y-2.5">
                 {gradedStudents.slice(0, 5).map(({student, summary}) => (
                   <button
                     key={student.id}
                     type="button"
                     onClick={() => latestExam && onOpenResultCard(student, latestExam.id)}
-                    className="w-full px-5 py-3 flex items-center justify-between gap-3 text-left hover:bg-[#19191F] transition-colors"
+                    className="w-full px-4 py-3 rounded-xl neu-btn flex items-center justify-between gap-3 text-left"
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-stone-100 truncate">
@@ -535,7 +545,7 @@ export function DashboardView({
           </section>
 
           {/* Today's Quick Attendance */}
-          <section className="lux-card rounded-xl overflow-hidden">
+          <section className="lux-card rounded-2xl overflow-hidden">
             <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-semibold text-stone-100">
@@ -548,18 +558,18 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={() => onNavigate('attendance')}
-                className="text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap"
+                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap"
               >
                 Full Register
               </button>
             </div>
-            <div className="divide-y divide-[#C8A24A]/10">
+            <div className="p-3.5 space-y-2.5">
               {activeStudents.slice(0, 4).map((student) => {
                 const status = todayAttendanceMap.get(student.id);
                 return (
                   <div
                     key={student.id}
-                    className="px-5 py-3 flex items-center justify-between gap-3"
+                    className="px-4 py-3 rounded-xl neu-subcard flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-stone-100 truncate">
@@ -569,20 +579,20 @@ export function DashboardView({
                         {student.batchTiming || student.studentClass}
                       </p>
                     </div>
-                    <div className="flex items-center gap-1 bg-[#0C0C0F] p-1 rounded-lg border border-[#C8A24A]/15 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       {(['present', 'absent', 'late'] as const).map((st) => (
                         <button
                           key={st}
                           type="button"
                           onClick={() => onSetAttendance(today, student.id, st)}
-                          className={`px-2.5 py-1 rounded-md text-xs font-medium capitalize transition-colors ${
+                          className={`min-w-[32px] px-2.5 py-1.5 rounded-lg text-xs font-semibold capitalize ${
                             status === st
                               ? st === 'present'
-                                ? 'bg-emerald-600 text-white'
+                                ? 'bg-emerald-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]'
                                 : st === 'absent'
-                                  ? 'bg-rose-600 text-white'
-                                  : 'bg-amber-600 text-white'
-                              : 'text-stone-400 hover:text-stone-100'
+                                  ? 'bg-rose-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]'
+                                  : 'bg-amber-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]'
+                              : 'neu-btn text-stone-400 hover:text-stone-100'
                           }`}
                         >
                           {st[0].toUpperCase()}

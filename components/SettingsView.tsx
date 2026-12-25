@@ -220,7 +220,7 @@ export function SettingsView({
         </div>
 
         {importStatus && (
-          <p className="text-xs text-[#E8CF88] bg-[#C8A24A]/10 border border-[#C8A24A]/30 rounded-xl px-3 py-2">
+          <p className="text-xs text-[#E8CF88] neu-subcard border-[#C8A24A]/25 rounded-xl px-3.5 py-2.5">
             {importStatus}
           </p>
         )}
@@ -229,7 +229,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={handleExportBackup}
-            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs sm:text-sm font-medium text-stone-100 inline-flex items-center gap-2 transition-colors"
+            className="min-h-[42px] px-4 py-2 rounded-xl neu-btn text-xs sm:text-sm font-medium text-stone-100 inline-flex items-center gap-2"
           >
             <Download className="w-4 h-4 text-[#DFC070]" />
             <span>Export JSON Backup</span>
@@ -238,7 +238,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs sm:text-sm font-medium text-stone-100 inline-flex items-center gap-2 transition-colors"
+            className="min-h-[42px] px-4 py-2 rounded-xl neu-btn text-xs sm:text-sm font-medium text-stone-100 inline-flex items-center gap-2"
           >
             <Upload className="w-4 h-4 text-[#DFC070]" />
             <span>Restore Backup</span>
@@ -254,7 +254,7 @@ export function SettingsView({
           <button
             type="button"
             onClick={onLoadSampleData}
-            className="min-h-[42px] px-4 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs sm:text-sm font-medium text-stone-200 inline-flex items-center gap-2 transition-colors"
+            className="min-h-[42px] px-4 py-2 rounded-xl neu-btn text-xs sm:text-sm font-medium text-stone-200 inline-flex items-center gap-2"
           >
             <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
             <span>Load Sample Batch</span>
@@ -268,14 +268,14 @@ export function SettingsView({
                   onResetAllData();
                   setConfirmReset(false);
                 }}
-                className="min-h-[42px] px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs sm:text-sm font-medium text-white"
+                className="min-h-[42px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs sm:text-sm font-medium text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.14)]"
               >
                 Confirm Erase All Data
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}
-                className="min-h-[42px] px-3 py-2 rounded-lg bg-stone-800 text-xs text-stone-300"
+                className="min-h-[42px] px-3.5 py-2 rounded-xl neu-btn text-xs text-stone-300"
               >
                 Cancel
               </button>
@@ -284,7 +284,7 @@ export function SettingsView({
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              className="min-h-[42px] px-4 py-2 rounded-xl bg-[#141419] hover:bg-rose-950/60 border border-[#C8A24A]/20 hover:border-rose-500/40 text-xs sm:text-sm font-medium text-rose-400 inline-flex items-center gap-2 transition-colors"
+              className="min-h-[42px] px-4 py-2 rounded-xl neu-btn text-xs sm:text-sm font-medium text-rose-400 inline-flex items-center gap-2"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Clear All Data</span>

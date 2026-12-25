@@ -68,7 +68,7 @@ export function StudentDetailModal({
       onClick={onClose}
     >
       <div
-        className="w-full sm:max-w-2xl lux-card rounded-t-2xl sm:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden"
+        className="w-full sm:max-w-2xl neu-modal rounded-t-2xl sm:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between gap-4">
@@ -84,7 +84,7 @@ export function StudentDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl text-stone-400 hover:text-stone-100 hover:bg-[#1C1C23] transition-colors"
+            className="min-h-[40px] min-w-[40px] rounded-xl neu-btn flex items-center justify-center text-stone-400 hover:text-stone-100"
             aria-label="Close student details"
           >
             <X className="w-5 h-5" />
@@ -93,19 +93,19 @@ export function StudentDetailModal({
 
         <div className="overflow-y-auto p-5 space-y-6">
           {/* Quick Contact & Fee Summary */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-xl bg-[#141419] border border-[#C8A24A]/20">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="p-4 rounded-2xl neu-subcard">
               <p className="text-xs text-stone-400">Parent Phone</p>
               <p className="text-sm font-mono text-stone-100 mt-1">
                 {student.parentPhone}
               </p>
-              <div className="flex items-center gap-3 mt-2">
+              <div className="flex items-center gap-2.5 mt-2.5">
                 {waPhone && (
                   <a
                     href={`https://wa.me/${waPhone}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 hover:text-emerald-300"
+                    className="px-2.5 py-1 rounded-lg neu-btn inline-flex items-center gap-1 text-xs font-medium text-emerald-400"
                   >
                     <MessageCircle className="w-3.5 h-3.5" />
                     <span>WhatsApp</span>
@@ -113,7 +113,7 @@ export function StudentDetailModal({
                 )}
                 <a
                   href={`tel:${student.parentPhone}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[#DFC070] hover:text-[#ECD48E]"
+                  className="px-2.5 py-1 rounded-lg neu-btn inline-flex items-center gap-1 text-xs font-medium text-[#DFC070]"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call</span>
@@ -121,7 +121,7 @@ export function StudentDetailModal({
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#141419] border border-[#C8A24A]/20">
+            <div className="p-4 rounded-2xl neu-subcard">
               <p className="text-xs text-stone-400">Monthly Fee</p>
               <p className="text-lg font-semibold font-mono tabular-nums text-stone-100 mt-1">
                 {formatCurrency(student.monthlyFee, data.settings.currencySymbol)}
@@ -131,7 +131,7 @@ export function StudentDetailModal({
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-[#141419] border border-[#C8A24A]/20">
+            <div className="p-4 rounded-2xl neu-subcard">
               <p className="text-xs text-stone-400">Attendance Rate</p>
               <p className="text-lg font-semibold font-mono tabular-nums text-stone-100 mt-1">
                 {attendancePct !== null ? `${attendancePct}%` : '—'}
@@ -151,22 +151,22 @@ export function StudentDetailModal({
               <button
                 type="button"
                 onClick={() => onOpenFullAnalytics(student.id)}
-                className="text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] inline-flex items-center gap-1"
+                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] inline-flex items-center gap-1.5"
               >
                 <BarChart3 className="w-3.5 h-3.5" />
                 <span>Full Analytics &amp; Graph</span>
               </button>
             </div>
             {examResults.length === 0 ? (
-              <p className="text-xs text-stone-400 p-4 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20">
+              <p className="text-xs text-stone-400 p-4 rounded-2xl neu-subcard">
                 No exam marks recorded for this student yet. Go to Marks Book to enter marks.
               </p>
             ) : (
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {examResults.map(({exam, summary}) => (
                   <div
                     key={exam.id}
-                    className="p-3.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 space-y-2"
+                    className="p-4 rounded-2xl neu-subcard space-y-2.5"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
@@ -197,7 +197,7 @@ export function StudentDetailModal({
                         </button>
                       </div>
                     </div>
-                    <div className="w-full h-1.5 bg-[#141419] rounded-full overflow-hidden">
+                    <div className="w-full h-2 neu-chip rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full ${
                           summary.passed
@@ -219,15 +219,15 @@ export function StudentDetailModal({
           <section className="space-y-3">
             <h3 className="text-sm font-semibold text-stone-100">Fee Ledger History</h3>
             {studentFees.length === 0 ? (
-              <p className="text-xs text-stone-400 p-4 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20">
+              <p className="text-xs text-stone-400 p-4 rounded-2xl neu-subcard">
                 No monthly fee entries modified yet.
               </p>
             ) : (
-              <div className="divide-y divide-[#C8A24A]/10 rounded-xl border border-[#C8A24A]/20 bg-[#0C0C0F]">
+              <div className="space-y-2.5">
                 {studentFees.map((fee) => (
                   <div
                     key={fee.id}
-                    className="px-4 py-2.5 flex items-center justify-between text-xs sm:text-sm"
+                    className="px-4 py-3 rounded-xl neu-subcard flex items-center justify-between text-xs sm:text-sm"
                   >
                     <div>
                       <p className="text-stone-200 font-medium">

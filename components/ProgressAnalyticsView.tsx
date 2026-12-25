@@ -138,7 +138,7 @@ function PerformanceLineChart({report}: {report: StudentProgressReport}) {
         </div>
 
         {inspected && (
-          <div className="text-xs font-mono tabular-nums text-stone-300 bg-[#0C0C0F] border border-[#C8A24A]/20 rounded-xl px-3 py-1.5">
+          <div className="text-xs font-mono tabular-nums text-stone-300 neu-chip rounded-xl px-3.5 py-2">
             <span className="font-sans text-stone-400">{inspected.examTitle}: </span>
             <span className="text-stone-100 font-semibold">
               {inspected.percentage.toFixed(1)}%
@@ -376,19 +376,19 @@ export function ProgressAnalyticsView({
               setShowAllTests(false);
               onSelectStudent(null);
             }}
-            className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs sm:text-sm font-medium text-stone-200 inline-flex items-center gap-2 self-start transition-colors"
+            className="min-h-[40px] px-3.5 py-2 rounded-xl neu-btn text-xs sm:text-sm font-medium text-stone-200 inline-flex items-center gap-2 self-start"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>All Student Profiles</span>
           </button>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             {waPhone && (
               <a
                 href={`https://wa.me/${waPhone}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#141419] hover:bg-[#1C1C23] border border-[#C8A24A]/20 text-xs font-medium text-stone-200 inline-flex items-center gap-1.5 transition-colors"
+                className="min-h-[40px] px-3.5 py-2 rounded-xl neu-btn text-xs font-medium text-stone-200 inline-flex items-center gap-1.5"
               >
                 <MessageCircle className="w-4 h-4 text-emerald-400" />
                 <span>WhatsApp Parent</span>
@@ -410,7 +410,7 @@ export function ProgressAnalyticsView({
         {/* Student Profile Header Banner */}
         <section className="lux-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-[#C8A24A]/25 to-[#161410] border-2 border-[#DFC070]/60 shadow-[0_0_24px_-4px_rgba(200,162,74,0.35)] flex items-center justify-center text-lg sm:text-xl font-bold text-[#E8CF88] shrink-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full neu-icon-tile border-2 border-[#DFC070]/50 flex items-center justify-center text-lg sm:text-xl font-bold text-[#E8CF88] shrink-0">
               {getInitials(student.name)}
             </div>
             <div className="min-w-0">
@@ -433,7 +433,7 @@ export function ProgressAnalyticsView({
           </div>
 
           <div
-            className={`px-4 py-3 rounded-xl border ${trendMeta.bgClass} ${trendMeta.borderClass} shrink-0`}
+            className={`px-4 py-3 rounded-xl neu-subcard border ${trendMeta.bgClass} ${trendMeta.borderClass} shrink-0`}
           >
             <div
               className={`flex items-center gap-2 text-sm font-semibold ${trendMeta.colorClass}`}
@@ -453,8 +453,10 @@ export function ProgressAnalyticsView({
 
         {/* Continuous Decline Alert for This Student */}
         {selectedReport.trend === 'continuously_declining' && (
-          <div className="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl lux-card bg-rose-950/30 border-rose-500/35 flex items-start gap-3">
+            <div className="w-9 h-9 rounded-xl neu-icon-tile border-rose-500/35 flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-4 h-4 text-rose-400" />
+            </div>
             <div className="text-xs sm:text-sm text-rose-200">
               <p className="font-semibold text-rose-300">
                 Continuous Decline Detected ({selectedReport.consecutiveDrops}{' '}
@@ -605,7 +607,7 @@ export function ProgressAnalyticsView({
                       </div>
                     </div>
 
-                    <div className="relative w-full h-2.5 bg-[#0C0C0F] border border-[#C8A24A]/20 rounded-full overflow-hidden">
+                    <div className="relative w-full h-3 neu-subcard rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full ${
                           sub.needsImprovement
@@ -651,7 +653,7 @@ export function ProgressAnalyticsView({
                 Add test scores to identify focus subjects.
               </p>
             ) : selectedReport.weakSubjects.length === 0 ? (
-              <div className="p-4 rounded-xl bg-emerald-950/30 border border-emerald-500/30 flex items-start gap-3">
+              <div className="p-4 rounded-xl neu-subcard border-emerald-500/30 flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                 <div className="text-xs text-emerald-200">
                   <p className="font-semibold text-emerald-300">
@@ -664,11 +666,11 @@ export function ProgressAnalyticsView({
                 </div>
               </div>
             ) : (
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {selectedReport.weakSubjects.map((sub) => (
                   <div
                     key={sub.subjectName}
-                    className="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/30 space-y-1"
+                    className="p-3.5 rounded-xl neu-subcard border-rose-500/30 space-y-1"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-semibold text-stone-100">
@@ -705,7 +707,7 @@ export function ProgressAnalyticsView({
               <button
                 type="button"
                 onClick={() => setShowAllTests((v) => !v)}
-                className="text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap"
+                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap"
               >
                 {showAllTests ? 'Show Last 5 Only' : 'View All Tests'}
               </button>
@@ -717,26 +719,26 @@ export function ProgressAnalyticsView({
               No test marks recorded for {student.name} yet.
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+            <div className="overflow-x-auto p-3">
+              <table className="w-full text-left border-separate border-spacing-y-2">
                 <thead>
-                  <tr className="border-b border-[#C8A24A]/15 text-xs font-medium text-stone-400 bg-[#0B0B0E]">
-                    <th className="py-3 px-4">Test / Exam</th>
-                    <th className="py-3 px-4">Date</th>
-                    <th className="py-3 px-4 text-right">Marks</th>
-                    <th className="py-3 px-4 text-right">Percentage</th>
-                    <th className="py-3 px-4 text-center">Grade</th>
-                    <th className="py-3 px-4 text-right">Class Avg</th>
-                    <th className="py-3 px-4 text-right">Result Card</th>
+                  <tr className="text-xs font-medium text-stone-400">
+                    <th className="py-2.5 px-4">Test / Exam</th>
+                    <th className="py-2.5 px-4">Date</th>
+                    <th className="py-2.5 px-4 text-right">Marks</th>
+                    <th className="py-2.5 px-4 text-right">Percentage</th>
+                    <th className="py-2.5 px-4 text-center">Grade</th>
+                    <th className="py-2.5 px-4 text-right">Class Avg</th>
+                    <th className="py-2.5 px-4 text-right">Result Card</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#C8A24A]/10 text-sm">
+                <tbody className="text-sm">
                   {displayedTests.map((t) => (
                     <tr
                       key={t.examId}
-                      className="hover:bg-[#19191F] transition-colors"
+                      className="neu-subcard rounded-xl"
                     >
-                      <td className="py-3 px-4 font-medium text-stone-100">
+                      <td className="py-3 px-4 rounded-l-xl font-medium text-stone-100">
                         {t.examTitle}
                       </td>
                       <td className="py-3 px-4 text-xs font-mono text-stone-400 whitespace-nowrap">
@@ -774,11 +776,11 @@ export function ProgressAnalyticsView({
                           <span className="text-stone-500">—</span>
                         )}
                       </td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <td className="py-3 px-4 rounded-r-xl text-right whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => onOpenResultCard(student, t.examId)}
-                          className="px-3 py-1.5 rounded-xl bg-[#141419] hover:bg-[#C8A24A] border border-[#C8A24A]/25 hover:border-[#E2C374] text-xs font-medium text-stone-200 hover:text-[#120F08] inline-flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] inline-flex items-center gap-1.5"
                         >
                           <Award className="w-3.5 h-3.5" />
                           <span>Card</span>
@@ -800,9 +802,11 @@ export function ProgressAnalyticsView({
     <div className="space-y-5">
       {/* Continuously Declining Alert Banner */}
       {continuouslyDecliningReports.length > 0 && (
-        <section className="bg-rose-950/35 border border-rose-500/40 rounded-xl p-4 sm:p-5 space-y-3">
+        <section className="lux-card bg-rose-950/25 border-rose-500/35 rounded-2xl p-4 sm:p-5 space-y-3">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+            <div className="w-9 h-9 rounded-xl neu-icon-tile border-rose-500/35 flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-4 h-4 text-rose-400" />
+            </div>
             <div>
               <h2 className="text-sm font-semibold text-rose-300">
                 Students With Continuously Declining Performance (
@@ -813,13 +817,13 @@ export function ProgressAnalyticsView({
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2.5">
             {continuouslyDecliningReports.map((r) => (
               <button
                 key={r.student.id}
                 type="button"
                 onClick={() => onSelectStudent(r.student.id)}
-                className="px-3.5 py-2 rounded-xl bg-[#0C0C0F]/90 hover:bg-rose-950/60 border border-rose-500/40 text-xs text-left transition-colors"
+                className="px-3.5 py-2 rounded-xl neu-btn border-rose-500/35 text-xs text-left"
               >
                 <span className="font-semibold text-stone-100">{r.student.name}</span>
                 <span className="text-rose-300 font-mono ml-2">
@@ -836,7 +840,7 @@ export function ProgressAnalyticsView({
 
       {/* Search & Filters */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 bg-[#0C0C0F] border border-[#C8A24A]/20 rounded-xl overflow-x-auto">
+        <div className="flex items-center gap-2 overflow-x-auto py-1 px-0.5">
           {(
             [
               {id: 'all', label: `All Profiles (${reports.length})`},
@@ -862,10 +866,10 @@ export function ProgressAnalyticsView({
               key={tab.id}
               type="button"
               onClick={() => setTrendFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs whitespace-nowrap transition-all ${
+              className={`px-3.5 py-2 rounded-xl text-xs whitespace-nowrap ${
                 trendFilter === tab.id
                   ? 'lux-btn-primary text-[#120F08] font-semibold'
-                  : 'font-medium text-stone-400 hover:text-stone-100'
+                  : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
               }`}
             >
               {tab.label}
@@ -879,7 +883,7 @@ export function ProgressAnalyticsView({
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
               aria-label="Filter profiles by class"
-              className="px-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-200"
+              className="px-3.5 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-sm text-stone-200"
             >
               <option value="all">All Classes</option>
               {classOptions.map((c) => (
@@ -891,13 +895,13 @@ export function ProgressAnalyticsView({
           )}
 
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search student profile or ID..."
-              className="w-full pl-10 pr-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+              className="w-full pl-10 pr-3.5 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-sm text-stone-100 placeholder:text-stone-500"
             />
           </div>
         </div>
@@ -919,7 +923,7 @@ export function ProgressAnalyticsView({
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredReports.map((report) => {
             const {student} = report;
             const trendMeta = getTrendMeta(report.trend);
@@ -933,7 +937,7 @@ export function ProgressAnalyticsView({
                 onClick={() => onSelectStudent(student.id)}
                 className={`text-left p-5 rounded-2xl lux-card-interactive flex flex-col justify-between gap-4 ${
                   isContinuousDecline
-                    ? 'border-rose-500/45 hover:border-rose-400'
+                    ? 'border-rose-500/40 hover:border-rose-400'
                     : ''
                 }`}
               >
@@ -941,10 +945,10 @@ export function ProgressAnalyticsView({
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3.5 min-w-0">
                     <div
-                      className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold shrink-0 border-2 ${
+                      className={`w-12 h-12 rounded-full neu-icon-tile flex items-center justify-center text-sm font-bold shrink-0 border-2 ${
                         isContinuousDecline
-                          ? 'bg-gradient-to-br from-rose-500/25 to-rose-950/40 border-rose-500/60 text-rose-200'
-                          : 'bg-gradient-to-br from-[#C8A24A]/25 to-[#161410] border-[#DFC070]/60 shadow-[0_0_20px_-6px_rgba(200,162,74,0.4)] text-[#E8CF88]'
+                          ? 'border-rose-500/50 text-rose-200'
+                          : 'border-[#DFC070]/50 text-[#E8CF88]'
                       }`}
                     >
                       {getInitials(student.name)}

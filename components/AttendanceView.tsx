@@ -86,7 +86,7 @@ export function AttendanceView({
           </p>
         </div>
       ) : (
-        <div className="lux-card rounded-2xl divide-y divide-[#C8A24A]/10 overflow-hidden">
+        <div className="space-y-3">
           {activeStudents.map((student) => {
             const currentStatus = dayMap.get(student.id);
             const allRecords = data.attendance.filter(
@@ -103,7 +103,7 @@ export function AttendanceView({
             return (
               <div
                 key={student.id}
-                className="px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#19191F] transition-colors"
+                className="lux-card rounded-2xl px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-stone-100 truncate">
@@ -115,12 +115,27 @@ export function AttendanceView({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5 bg-[#0C0C0F] p-1 rounded-xl border border-[#C8A24A]/20 self-start sm:self-auto">
+                <div className="flex items-center gap-2 self-start sm:self-auto">
                   {(
                     [
-                      {id: 'present', label: 'Present', active: 'bg-emerald-600 text-white'},
-                      {id: 'absent', label: 'Absent', active: 'bg-rose-600 text-white'},
-                      {id: 'late', label: 'Late', active: 'bg-amber-600 text-white'},
+                      {
+                        id: 'present',
+                        label: 'Present',
+                        active:
+                          'bg-emerald-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]',
+                      },
+                      {
+                        id: 'absent',
+                        label: 'Absent',
+                        active:
+                          'bg-rose-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]',
+                      },
+                      {
+                        id: 'late',
+                        label: 'Late',
+                        active:
+                          'bg-amber-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]',
+                      },
                     ] as const
                   ).map((opt) => (
                     <button
@@ -129,10 +144,10 @@ export function AttendanceView({
                       onClick={() =>
                         onSetAttendance(selectedDate, student.id, opt.id)
                       }
-                      className={`min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium ${
                         currentStatus === opt.id
                           ? opt.active
-                          : 'text-stone-400 hover:text-stone-100'
+                          : 'neu-btn text-stone-300 hover:text-stone-100'
                       }`}
                     >
                       {opt.label}

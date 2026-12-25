@@ -3,7 +3,7 @@
 import React, {useMemo, useState} from 'react';
 import {AnimatePresence, motion} from 'motion/react';
 import {useTutorStore} from '@/hooks/use-tutor-store';
-import {Student, TabView} from '@/types/tutor';
+import {FeeStatus, Student, TabView} from '@/types/tutor';
 import {AppShell} from '@/components/AppShell';
 import {DashboardView} from '@/components/DashboardView';
 import {StudentsView} from '@/components/StudentsView';
@@ -41,6 +41,9 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState<TabView>('dashboard');
   const [progressStudentId, setProgressStudentId] = useState<string | null>(
     null
+  );
+  const [feeInitialFilter, setFeeInitialFilter] = useState<'all' | FeeStatus>(
+    'all'
   );
   const [studentModalOpen, setStudentModalOpen] = useState(false);
   const [editingStudent, setEditingStudent] = useState<Student | null>(null);
@@ -87,9 +90,17 @@ export default function HomePage() {
     setActiveTab('progress');
   };
 
+  const handleOpenPendingFees = () => {
+    setFeeInitialFilter('pending');
+    setActiveTab('fees');
+  };
+
   const handleTabChange = (tab: TabView) => {
     if (tab === 'progress') {
       setProgressStudentId(null);
+    }
+    if (tab === 'fees') {
+      setFeeInitialFilter('all');
     }
     setActiveTab(tab);
   };
@@ -138,6 +149,7 @@ export default function HomePage() {
                 onOpenResultCard={handleOpenResultCard}
                 onSetAttendance={setAttendance}
                 onOpenStudentProgress={handleOpenStudentProgress}
+                onOpenPendingFees={handleOpenPendingFees}
               />
             )}
 
@@ -163,7 +175,9 @@ export default function HomePage() {
 
             {activeTab === 'fees' && (
               <FeesView
+                key={`fees-${feeInitialFilter}`}
                 data={data}
+                initialStatusFilter={feeInitialFilter}
                 onUpsertFee={upsertFeeRecord}
                 onUpdateStudentDefaultFee={(studentId, monthlyFee) =>
                   updateStudent(studentId, {monthlyFee})
