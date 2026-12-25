@@ -1,0 +1,6 @@
+{
+  "name": "TutorDesk — Home Tuition & Academy Manager",
+  "description": "Automated student fees, attendance, exam marks, and classical parent result cards for home tutors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
