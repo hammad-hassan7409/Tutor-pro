@@ -116,7 +116,7 @@ export default function HomePage() {
     return (
       <div className="min-h-screen bg-[#09090B] flex items-center justify-center">
         <div className="space-y-3 text-center">
-          <div className="w-8 h-8 border-2 border-[#D6B45E] border-t-transparent rounded-full animate-spin mx-auto" />
+          <div className="w-8 h-8 border-2 border-[#BA9445] border-t-transparent rounded-full animate-spin mx-auto" />
           <p className="text-xs text-stone-400">Loading academy register...</p>
         </div>
       </div>

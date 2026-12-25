@@ -371,9 +371,9 @@ export function getTrendMeta(trend: PerformanceTrend): {
     case 'stable':
       return {
         label: 'Consistent',
-        colorClass: 'text-[#DFC070]',
-        bgClass: 'bg-[#C8A24A]/10',
-        borderClass: 'border-[#C8A24A]/35',
+        colorClass: 'text-[#C4A050]',
+        bgClass: 'bg-[#A98436]/10',
+        borderClass: 'border-[#A98436]/35',
       };
     case 'insufficient':
       return {

@@ -16,6 +16,7 @@ import {
   Student,
   TutorStoreData,
 } from '@/types/tutor';
+import {LiquidSegmentedControl} from '@/components/LiquidSegmentedControl';
 import {
   buildFeeWhatsAppMessage,
   formatCurrency,
@@ -279,7 +280,7 @@ export function FeesView({
           </div>
           <div className="w-full h-3 neu-subcard rounded-full overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#B89038] to-[#E2C374] transition-all"
+              className="h-full rounded-full bg-gradient-to-r from-[#967028] to-[#C8A555] transition-all"
               style={{width: `${Math.min(100, totals.pct)}%`}}
             />
           </div>
@@ -288,22 +289,14 @@ export function FeesView({
 
       {/* Filters & Search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 overflow-x-auto py-1 px-0.5">
-          {STATUS_FILTERS.map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setStatusFilter(f.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs whitespace-nowrap ${
-                statusFilter === f.id
-                  ? 'lux-btn-primary text-[#120F08] font-semibold'
-                  : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
+        <LiquidSegmentedControl
+          options={STATUS_FILTERS}
+          value={statusFilter}
+          onChange={setStatusFilter}
+          layoutId="feesStatusFilterIndicator"
+          ariaLabel="Filter fees by status"
+          className="lg:max-w-[540px]"
+        />
 
         <div className="relative max-w-sm w-full">
           <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
@@ -312,7 +305,7 @@ export function FeesView({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search student or parent phone..."
-            className="w-full pl-10 pr-3.5 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-sm text-stone-100 placeholder:text-stone-500"
+            className="w-full pl-10 pr-3.5 py-2 rounded-xl neu-input border border-[#A98436]/20 focus:border-[#C4A050] text-sm text-stone-100 placeholder:text-stone-500"
           />
         </div>
       </div>
@@ -320,7 +313,7 @@ export function FeesView({
       {/* Fee Ledger */}
       {feeRows.length === 0 ? (
         <div className="lux-card rounded-2xl p-10 text-center">
-          <CreditCard className="w-8 h-8 text-[#DFC070] mx-auto mb-3" />
+          <CreditCard className="w-8 h-8 text-[#C4A050] mx-auto mb-3" />
           <p className="text-sm font-medium text-stone-100">No active students</p>
           <p className="text-xs text-stone-400 mt-1">
             Enroll students first to track their monthly tuition fees.
@@ -389,7 +382,7 @@ export function FeesView({
                         handleQuickStatusChange(row, e.target.value as FeeStatus)
                       }
                       aria-label={`Payment status for ${row.student.name}`}
-                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/25 focus:border-[#DFC070] focus:outline-none text-xs font-medium text-stone-100"
+                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/25 focus:border-[#C4A050] focus:outline-none text-xs font-medium text-stone-100"
                     >
                       <option value="pending">Pending</option>
                       <option value="paid">Paid</option>
@@ -414,7 +407,7 @@ export function FeesView({
                         href={getWhatsAppHref(row)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="min-h-[40px] px-3 py-1.5 rounded-xl neu-btn-active text-xs font-medium text-[#E8CF88] inline-flex items-center gap-1.5 whitespace-nowrap"
+                        className="min-h-[40px] px-3 py-1.5 rounded-xl neu-btn-active text-xs font-medium text-[#CFAF64] inline-flex items-center gap-1.5 whitespace-nowrap"
                         title={`Send ${row.status === 'paid' ? 'Receipt' : 'Fee Reminder'} to ${row.student.parentPhone}`}
                       >
                         <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
@@ -428,7 +421,7 @@ export function FeesView({
 
                 {/* Expanded Fee / Partial Payment Editor */}
                 {isEditing && (
-                  <div className="pt-4 border-t border-[#C8A24A]/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div className="pt-4 border-t border-[#A98436]/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <div>
                       <label className="block text-xs text-stone-400 mb-1">
                         Total Monthly Fee ({data.settings.currencySymbol})
@@ -438,7 +431,7 @@ export function FeesView({
                         min={0}
                         value={draftDue}
                         onChange={(e) => setDraftDue(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono"
+                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 font-mono"
                       />
                     </div>
 
@@ -455,7 +448,7 @@ export function FeesView({
                           if (st === 'pending' || st === 'overdue' || st === 'waived')
                             setDraftPaid('0');
                         }}
-                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100"
+                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100"
                       >
                         <option value="pending">Pending</option>
                         <option value="paid">Paid</option>
@@ -479,7 +472,7 @@ export function FeesView({
                           draftStatus === 'overdue' ||
                           draftStatus === 'waived'
                         }
-                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono disabled:opacity-50"
+                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 font-mono disabled:opacity-50"
                       />
                     </div>
 
@@ -492,7 +485,7 @@ export function FeesView({
                         onChange={(e) =>
                           setDraftMethod(e.target.value as PaymentMethod)
                         }
-                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100"
+                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100"
                       >
                         {PAYMENT_METHODS.map((m) => (
                           <option key={m} value={m}>
@@ -511,7 +504,7 @@ export function FeesView({
                         value={draftNotes}
                         onChange={(e) => setDraftNotes(e.target.value)}
                         placeholder="e.g. Paid half via bank transfer, rest next week"
-                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+                        className="w-full px-3 py-2 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
                       />
                       <label className="inline-flex items-center gap-2 mt-2 text-xs text-stone-300 cursor-pointer">
                         <input
@@ -520,7 +513,7 @@ export function FeesView({
                           onChange={(e) =>
                             setApplyToFutureMonths(e.target.checked)
                           }
-                          className="rounded border-[#C8A24A]/40 bg-[#0C0C0F] accent-[#D6B45E]"
+                          className="rounded border-[#A98436]/40 bg-[#0C0C0F] accent-[#BA9445]"
                         />
                         <span>
                           Also update student&apos;s default monthly fee to{' '}

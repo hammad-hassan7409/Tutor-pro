@@ -171,7 +171,7 @@ function StudentFormInner({
         className="w-full sm:max-w-2xl neu-modal rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-[#A98436]/15 flex items-center justify-between">
           <div>
             <h2 className="text-base sm:text-lg font-semibold text-stone-100">
               {initialStudent ? 'Edit Student Profile' : 'Enroll New Student'}
@@ -198,12 +198,12 @@ function StudentFormInner({
           )}
 
           {/* Step 1: Parent Phone Number (Required First) */}
-          <div className="p-4 rounded-2xl neu-subcard border-[#C8A24A]/30 space-y-2">
+          <div className="p-4 rounded-2xl neu-subcard border-[#A98436]/30 space-y-2">
             <label
               htmlFor="student-parent-phone"
-              className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#E8CF88]"
+              className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#CFAF64]"
             >
-              <Phone className="w-4 h-4 text-[#DFC070]" />
+              <Phone className="w-4 h-4 text-[#C4A050]" />
               <span>Parent Phone Number (WhatsApp / SMS) *</span>
             </label>
             <input
@@ -213,7 +213,7 @@ function StudentFormInner({
               value={parentPhone}
               onChange={(e) => setParentPhone(e.target.value)}
               placeholder="e.g. +92 300 1234567"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/25 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono placeholder:text-stone-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/25 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 font-mono placeholder:text-stone-500"
             />
             <p className="text-xs text-stone-400">
               Results and fee alerts will be sent directly to this number. Include country code for WhatsApp.
@@ -236,7 +236,7 @@ function StudentFormInner({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Zainab Fatima"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
               />
             </div>
 
@@ -254,7 +254,7 @@ function StudentFormInner({
                 value={fatherName}
                 onChange={(e) => setFatherName(e.target.value)}
                 placeholder="e.g. Muhammad Imran"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
               />
             </div>
 
@@ -272,7 +272,7 @@ function StudentFormInner({
                 value={studentClass}
                 onChange={(e) => setStudentClass(e.target.value)}
                 placeholder="e.g. Grade 10 (Science)"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
               />
             </div>
 
@@ -289,7 +289,7 @@ function StudentFormInner({
                 value={rollNo}
                 onChange={(e) => setRollNo(e.target.value)}
                 placeholder="TD-101"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono placeholder:text-stone-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 font-mono placeholder:text-stone-500"
               />
             </div>
 
@@ -307,7 +307,7 @@ function StudentFormInner({
                 required
                 value={monthlyFee}
                 onChange={(e) => setMonthlyFee(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono tabular-nums"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 font-mono tabular-nums"
               />
             </div>
 
@@ -324,13 +324,13 @@ function StudentFormInner({
                 value={batchTiming}
                 onChange={(e) => setBatchTiming(e.target.value)}
                 placeholder="e.g. 4:00 PM – 6:00 PM"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
               />
             </div>
           </div>
 
           {/* Subjects Enrolled */}
-          <div className="space-y-3 pt-2 border-t border-[#C8A24A]/15">
+          <div className="space-y-3 pt-2 border-t border-[#A98436]/15">
             <div className="flex items-center justify-between">
               <label className="text-xs sm:text-sm font-medium text-stone-200">
                 Subjects Enrolled ({subjects.length})
@@ -368,7 +368,7 @@ function StudentFormInner({
                 value={customSubjectName}
                 onChange={(e) => setCustomSubjectName(e.target.value)}
                 placeholder="Add custom subject name..."
-                className="flex-1 px-3.5 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
+                className="flex-1 px-3.5 py-2 rounded-xl neu-input border border-[#A98436]/20 focus:border-[#C4A050] text-xs sm:text-sm text-stone-100 placeholder:text-stone-500"
               />
               <div className="flex gap-2">
                 <input
@@ -377,7 +377,7 @@ function StudentFormInner({
                   value={customSubjectMax}
                   onChange={(e) => setCustomSubjectMax(e.target.value)}
                   placeholder="Max"
-                  className="w-24 px-3 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-xs sm:text-sm text-stone-100 font-mono"
+                  className="w-24 px-3 py-2 rounded-xl neu-input border border-[#A98436]/20 focus:border-[#C4A050] text-xs sm:text-sm text-stone-100 font-mono"
                   title="Maximum marks"
                 />
                 <button
@@ -410,7 +410,7 @@ function StudentFormInner({
                         onChange={(e) =>
                           updateSubjectMax(sub.id, Number(e.target.value))
                         }
-                        className="w-16 px-2 py-1 rounded-xl neu-input border border-[#C8A24A]/20 text-xs text-stone-100 font-mono text-right"
+                        className="w-16 px-2 py-1 rounded-xl neu-input border border-[#A98436]/20 text-xs text-stone-100 font-mono text-right"
                       />
                       <button
                         type="button"
@@ -440,7 +440,7 @@ function StudentFormInner({
                 type="date"
                 value={admissionDate}
                 onChange={(e) => setAdmissionDate(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono"
+                className="w-full px-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 font-mono"
               />
             </div>
 
@@ -457,12 +457,12 @@ function StudentFormInner({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="e.g. Needs extra focus on algebra"
-                className="w-full px-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
+                className="w-full px-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 placeholder:text-stone-500"
               />
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#C8A24A]/15 flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-[#A98436]/15 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}

@@ -51,7 +51,7 @@ export function AttendanceView({
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
             aria-label="Attendance date"
-            className="px-3.5 py-2 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono"
+            className="px-3.5 py-2 rounded-xl neu-input border border-[#A98436]/20 focus:border-[#C4A050] text-sm text-stone-100 font-mono"
           />
           <div className="text-xs text-stone-400 font-mono tabular-nums">
             P: <span className="text-emerald-400">{counts.present}</span> · A:{' '}
@@ -79,7 +79,7 @@ export function AttendanceView({
 
       {activeStudents.length === 0 ? (
         <div className="lux-card rounded-2xl p-10 text-center">
-          <CalendarCheck className="w-8 h-8 text-[#DFC070] mx-auto mb-3" />
+          <CalendarCheck className="w-8 h-8 text-[#C4A050] mx-auto mb-3" />
           <p className="text-sm font-medium text-stone-100">No students enrolled</p>
           <p className="text-xs text-stone-400 mt-1">
             Add students to mark their daily tuition attendance.
@@ -115,26 +115,26 @@ export function AttendanceView({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 self-start sm:self-auto">
+                <div className="td-segment-track rounded-2xl p-1 flex items-center gap-1.5 self-start sm:self-auto">
                   {(
                     [
                       {
                         id: 'present',
                         label: 'Present',
                         active:
-                          'bg-emerald-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]',
+                          'bg-emerald-600 text-white shadow-[-3px_-3px_8px_rgba(52,47,38,0.24),5px_8px_16px_rgba(0,0,0,0.88),0_6px_16px_-6px_rgba(169, 132, 54,0.3)]',
                       },
                       {
                         id: 'absent',
                         label: 'Absent',
                         active:
-                          'bg-rose-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]',
+                          'bg-rose-600 text-white shadow-[-3px_-3px_8px_rgba(52,47,38,0.24),5px_8px_16px_rgba(0,0,0,0.88),0_6px_16px_-6px_rgba(169, 132, 54,0.3)]',
                       },
                       {
                         id: 'late',
                         label: 'Late',
                         active:
-                          'bg-amber-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]',
+                          'bg-amber-600 text-white shadow-[-3px_-3px_8px_rgba(52,47,38,0.24),5px_8px_16px_rgba(0,0,0,0.88),0_6px_16px_-6px_rgba(169, 132, 54,0.3)]',
                       },
                     ] as const
                   ).map((opt) => (
@@ -144,7 +144,7 @@ export function AttendanceView({
                       onClick={() =>
                         onSetAttendance(selectedDate, student.id, opt.id)
                       }
-                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium ${
+                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-heading font-semibold transition-all cursor-pointer ${
                         currentStatus === opt.id
                           ? opt.active
                           : 'neu-btn text-stone-300 hover:text-stone-100'

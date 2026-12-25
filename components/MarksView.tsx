@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import {Student, SubjectConfig, TutorStoreData} from '@/types/tutor';
+import {LiquidSegmentedControl} from '@/components/LiquidSegmentedControl';
 import {
   calculateGrade,
   computeStudentExamSummary,
@@ -483,32 +484,25 @@ export function MarksView({
           </div>
 
           {/* View Mode Switcher */}
-          <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto">
-            <button
-              type="button"
-              onClick={() => setMode('bulk')}
-              className={`px-3.5 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
-                mode === 'bulk'
-                  ? 'lux-btn-primary text-[#120F08] font-semibold'
-                  : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
-              }`}
-            >
-              <ListChecks className="w-3.5 h-3.5" />
-              <span>Add Marks (One List)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('cards')}
-              className={`px-3.5 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 whitespace-nowrap transition-all ${
-                mode === 'cards'
-                  ? 'lux-btn-primary text-[#120F08] font-semibold'
-                  : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
-              }`}
-            >
-              <Award className="w-3.5 h-3.5" />
-              <span>Result Cards</span>
-            </button>
-          </div>
+          <LiquidSegmentedControl
+            options={[
+              {
+                id: 'bulk',
+                label: 'Add Marks (One List)',
+                icon: <ListChecks className="w-3.5 h-3.5" />,
+              },
+              {
+                id: 'cards',
+                label: 'Result Cards',
+                icon: <Award className="w-3.5 h-3.5" />,
+              },
+            ]}
+            value={mode}
+            onChange={setMode}
+            layoutId="marksModeIndicator"
+            ariaLabel="Switch marks entry mode"
+            className="self-start lg:self-auto"
+          />
         </div>
       </div>
 
@@ -516,7 +510,7 @@ export function MarksView({
       {showNewExamForm && (
         <form
           onSubmit={handleCreateExam}
-          className="lux-card border-[#C8A24A]/40 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+          className="lux-card border-[#A98436]/40 rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
         >
           <div className="sm:col-span-2">
             <label className="block text-xs font-medium text-stone-300 mb-1">
@@ -564,7 +558,7 @@ export function MarksView({
       {/* Empty Students State */}
       {allActiveStudents.length === 0 ? (
         <div className="lux-card rounded-2xl p-10 text-center">
-          <BookOpenCheck className="w-8 h-8 text-[#DFC070] mx-auto mb-3" />
+          <BookOpenCheck className="w-8 h-8 text-[#C4A050] mx-auto mb-3" />
           <p className="text-sm font-medium text-stone-100">No students enrolled</p>
           <p className="text-xs text-stone-400 mt-1">
             Enroll students with subjects first to enter their marks and generate Classical Result Cards.
@@ -574,7 +568,7 @@ export function MarksView({
         /* BULK SUBJECT + CLASS MARKS ENTRY LIST */
         <div className="lux-card rounded-2xl overflow-hidden">
           {/* Top of List: Subjects + Class Filter */}
-          <div className="p-4 sm:p-5 border-b border-[#C8A24A]/15 space-y-4">
+          <div className="p-4 sm:p-5 border-b border-[#A98436]/15 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-semibold text-stone-100">
@@ -596,36 +590,26 @@ export function MarksView({
 
             {/* Subject Selector Buttons */}
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {availableSubjects.map((subName) => {
-                  const active =
-                    subName.toLowerCase() === activeSubjectName.toLowerCase();
-                  return (
-                    <button
-                      key={subName}
-                      type="button"
-                      onClick={() => {
-                        setSelectedSubject(subName);
-                        setBulkSavedMsg('');
-                      }}
-                      className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm transition-all whitespace-nowrap ${
-                        active
-                          ? 'lux-btn-primary text-[#120F08] font-semibold'
-                          : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
-                      }`}
-                    >
-                      {subName}
-                    </button>
-                  );
-                })}
-                {!availableSubjects.some(
-                  (s) => s.toLowerCase() === activeSubjectName.toLowerCase()
-                ) && (
-                  <span className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold lux-btn-primary text-[#120F08]">
-                    {activeSubjectName}
-                  </span>
-                )}
-              </div>
+              <LiquidSegmentedControl
+                options={[
+                  ...availableSubjects.map((subName) => ({
+                    id: subName,
+                    label: subName,
+                  })),
+                  ...(!availableSubjects.some(
+                    (s) => s.toLowerCase() === activeSubjectName.toLowerCase()
+                  )
+                    ? [{id: activeSubjectName, label: activeSubjectName}]
+                    : []),
+                ]}
+                value={activeSubjectName}
+                onChange={(subName) => {
+                  setSelectedSubject(subName);
+                  setBulkSavedMsg('');
+                }}
+                layoutId="marksSubjectIndicator"
+                ariaLabel="Select subject"
+              />
 
               {/* Filter Class + Max Marks + Search + Custom Subject */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-1">
@@ -716,7 +700,7 @@ export function MarksView({
                     type="checkbox"
                     checked={onlyEnrolledInSubject}
                     onChange={(e) => setOnlyEnrolledInSubject(e.target.checked)}
-                    className="rounded border-[#C8A24A]/40 bg-[#0C0C0F] accent-[#D6B45E]"
+                    className="rounded border-[#A98436]/40 bg-[#0C0C0F] accent-[#BA9445]"
                   />
                   <span>
                     Show only students already enrolled in {activeSubjectName}
@@ -755,7 +739,7 @@ export function MarksView({
             </div>
           ) : (
             <>
-              <div className="overflow-x-auto p-3 sm:p-4">
+              <div className="overflow-x-auto no-scrollbar p-3 sm:p-4">
                 <table className="w-full text-left border-separate border-spacing-y-2">
                   <thead>
                     <tr className="text-xs font-medium text-stone-400">
@@ -787,7 +771,7 @@ export function MarksView({
                       return (
                         <tr
                           key={student.id}
-                          className="neu-subcard rounded-xl transition-transform hover:translate-y-0.5"
+                          className="neu-subcard rounded-xl transition-transform hover:-translate-y-0.5"
                         >
                           <td className="py-3 px-4 rounded-l-xl font-mono text-xs text-stone-400 whitespace-nowrap">
                             {student.rollNo}
@@ -799,7 +783,7 @@ export function MarksView({
                             <p className="text-xs text-stone-400">
                               {student.studentClass} · Father: {student.fatherName}
                               {!rowVal.isEnrolled && (
-                                <span className="text-[#DFC070]">
+                                <span className="text-[#C4A050]">
                                   {' '}
                                   · Auto-adds {activeSubjectName}
                                 </span>
@@ -822,7 +806,7 @@ export function MarksView({
                               placeholder="Enter marks"
                               aria-label={`Obtained ${activeSubjectName} marks for ${student.name}`}
                               className={`w-28 sm:w-32 px-3 py-2 rounded-xl neu-input text-sm text-stone-100 font-mono tabular-nums placeholder:text-stone-600 ${
-                                rowVal.isDirty ? '!border-[#DFC070]' : ''
+                                rowVal.isDirty ? '!border-[#C4A050]' : ''
                               }`}
                             />
                           </td>
@@ -862,7 +846,7 @@ export function MarksView({
                                 onClick={() =>
                                   onOpenResultCard(student, activeExam.id)
                                 }
-                                className="min-h-[36px] px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-stone-200 hover:text-[#DFC070] inline-flex items-center gap-1.5"
+                                className="min-h-[36px] px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-stone-200 hover:text-[#C4A050] inline-flex items-center gap-1.5"
                               >
                                 <Award className="w-3.5 h-3.5" />
                                 <span>Card</span>
@@ -876,7 +860,7 @@ export function MarksView({
                 </table>
               </div>
 
-              <div className="p-4 sm:p-5 border-t border-[#C8A24A]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 border-t border-[#A98436]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs text-stone-400">
                   Tip: Use <span className="font-mono text-stone-300">Tab</span>{' '}
                   to jump rapidly from student to student, then save once.
@@ -978,7 +962,7 @@ export function MarksView({
                           <div className="text-left md:text-right mr-2">
                             <p className="text-sm font-semibold font-mono tabular-nums text-stone-100">
                               {summary.totalObtained} / {summary.totalMax}{' '}
-                              <span className="text-[#DFC070]">
+                              <span className="text-[#C4A050]">
                                 ({summary.overallPercentage.toFixed(1)}%)
                               </span>
                             </p>
@@ -1037,8 +1021,8 @@ export function MarksView({
                     )}
 
                     {isEditing && (
-                      <div className="p-4 sm:p-5 border-t border-[#C8A24A]/15 space-y-4">
-                        <div className="overflow-x-auto">
+                      <div className="p-4 sm:p-5 border-t border-[#A98436]/15 space-y-4">
+                        <div className="overflow-x-auto no-scrollbar">
                           <table className="w-full text-left border-separate border-spacing-y-2">
                             <thead>
                               <tr className="text-xs text-stone-400">
@@ -1106,7 +1090,7 @@ export function MarksView({
                                     </td>
                                     <td className="py-2.5 px-4 rounded-r-xl text-right font-mono tabular-nums text-xs text-stone-300">
                                       {pct.toFixed(0)}% ·{' '}
-                                      <span className="text-[#DFC070] font-semibold">
+                                      <span className="text-[#C4A050] font-semibold">
                                         {grade}
                                       </span>
                                     </td>
@@ -1144,7 +1128,7 @@ export function MarksView({
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end pt-3 border-t border-[#C8A24A]/15">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end pt-3 border-t border-[#A98436]/15">
                           <div>
                             <label className="block text-xs text-stone-400 mb-1">
                               Tutor Remarks (shown on Result Card)

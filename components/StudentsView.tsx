@@ -86,7 +86,7 @@ export function StudentsView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name, father, roll no, phone, subject..."
-              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-sm text-stone-100 placeholder:text-stone-500"
+              className="w-full pl-10 pr-3.5 py-2.5 rounded-xl neu-input border border-[#A98436]/20 focus:border-[#C4A050] text-sm text-stone-100 placeholder:text-stone-500"
             />
           </div>
 
@@ -95,7 +95,7 @@ export function StudentsView({
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
               aria-label="Filter by class"
-              className="px-3.5 py-2.5 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-sm text-stone-200"
+              className="px-3.5 py-2.5 rounded-xl neu-input border border-[#A98436]/20 focus:border-[#C4A050] text-sm text-stone-200"
             >
               <option value="all">All Classes ({data.students.length})</option>
               {classOptions.map((c) => (
@@ -120,7 +120,7 @@ export function StudentsView({
       {/* Empty State */}
       {data.students.length === 0 ? (
         <div className="lux-card rounded-2xl p-10 text-center">
-          <Users className="w-8 h-8 text-[#DFC070] mx-auto mb-3" />
+          <Users className="w-8 h-8 text-[#C4A050] mx-auto mb-3" />
           <h2 className="text-base font-semibold text-stone-100">No students enrolled yet</h2>
           <p className="text-sm text-stone-400 mt-1 max-w-md mx-auto">
             Add your first student with their parent&apos;s phone number, subjects, and monthly fee.
@@ -142,7 +142,7 @@ export function StudentsView({
         <>
           {/* Desktop Table */}
           <div className="hidden lg:block lux-card rounded-2xl overflow-hidden">
-            <div className="overflow-x-auto p-3">
+            <div className="overflow-x-auto no-scrollbar p-3">
               <table className="w-full text-left border-separate border-spacing-y-2">
                 <thead>
                   <tr className="text-xs font-medium text-stone-400">
@@ -172,7 +172,7 @@ export function StudentsView({
                           <button
                             type="button"
                             onClick={() => onViewStudentDetail(student)}
-                            className="font-medium text-stone-100 hover:text-[#DFC070] text-left transition-colors"
+                            className="font-medium text-stone-100 hover:text-[#C4A050] text-left transition-colors"
                           >
                             {student.name}
                           </button>
@@ -218,7 +218,7 @@ export function StudentsView({
                                   onDeleteStudent(student.id);
                                   setConfirmDeleteId(null);
                                 }}
-                                className="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-medium text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.14)]"
+                                className="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-medium text-white shadow-[0_6px_14px_-4px_rgba(0,0,0,0.88)]"
                               >
                                 Confirm
                               </button>
@@ -246,7 +246,7 @@ export function StudentsView({
                                   onClick={() =>
                                     onOpenResultCard(student, latestExam.id)
                                   }
-                                  className="p-2 rounded-xl neu-btn text-stone-300 hover:text-[#DFC070]"
+                                  className="p-2 rounded-xl neu-btn text-stone-300 hover:text-[#C4A050]"
                                   title="Open Result Card"
                                 >
                                   <Award className="w-4 h-4" />
@@ -305,7 +305,7 @@ export function StudentsView({
                         <h3 className="text-base font-semibold text-stone-100 truncate">
                           {student.name}
                         </h3>
-                        <span className="text-xs font-mono text-[#DFC070]/85">
+                        <span className="text-xs font-mono text-[#C4A050]/85">
                           {student.rollNo}
                         </span>
                       </div>
@@ -347,7 +347,7 @@ export function StudentsView({
                     </p>
                   </div>
 
-                  <div className="pt-2.5 border-t border-[#C8A24A]/15 flex flex-wrap items-center gap-2">
+                  <div className="pt-2.5 border-t border-[#A98436]/15 flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onViewStudentDetail(student)}
@@ -381,7 +381,7 @@ export function StudentsView({
                           onDeleteStudent(student.id);
                           setConfirmDeleteId(null);
                         }}
-                        className="min-h-[38px] px-3 rounded-xl bg-rose-600 text-xs font-medium text-white ml-auto shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.14)]"
+                        className="min-h-[38px] px-3 rounded-xl bg-rose-600 text-xs font-medium text-white ml-auto shadow-[0_6px_14px_-4px_rgba(0,0,0,0.88)]"
                       >
                         Confirm Delete
                       </button>

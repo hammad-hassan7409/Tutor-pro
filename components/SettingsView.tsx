@@ -91,7 +91,7 @@ export function SettingsView({
         onSubmit={handleSave}
         className="lux-card rounded-2xl p-5 sm:p-6 space-y-5"
       >
-        <div className="flex items-center justify-between border-b border-[#C8A24A]/15 pb-4">
+        <div className="flex items-center justify-between border-b border-[#A98436]/15 pb-4">
           <div>
             <h2 className="text-base font-semibold text-stone-100">
               Academy &amp; Result Card Profile
@@ -118,7 +118,7 @@ export function SettingsView({
               required
               value={academyName}
               onChange={(e) => setAcademyName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100"
             />
           </div>
 
@@ -130,7 +130,7 @@ export function SettingsView({
               type="text"
               value={tutorName}
               onChange={(e) => setTutorName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100"
             />
           </div>
 
@@ -142,7 +142,7 @@ export function SettingsView({
               type="text"
               value={contactPhone}
               onChange={(e) => setContactPhone(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 font-mono"
             />
           </div>
 
@@ -154,7 +154,7 @@ export function SettingsView({
               type="text"
               value={tagline}
               onChange={(e) => setTagline(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100"
             />
           </div>
 
@@ -166,7 +166,7 @@ export function SettingsView({
               type="text"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100"
             />
           </div>
 
@@ -179,7 +179,7 @@ export function SettingsView({
               value={currencySymbol}
               onChange={(e) => setCurrencySymbol(e.target.value)}
               placeholder="Rs. or $"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 font-mono"
             />
           </div>
 
@@ -193,7 +193,7 @@ export function SettingsView({
               max={99}
               value={passingPercentage}
               onChange={(e) => setPassingPercentage(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#C8A24A]/20 focus:border-[#DFC070] focus:outline-none text-sm text-stone-100 font-mono"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0C0F] border border-[#A98436]/20 focus:border-[#C4A050] focus:outline-none text-sm text-stone-100 font-mono"
             />
           </div>
         </div>
@@ -220,7 +220,7 @@ export function SettingsView({
         </div>
 
         {importStatus && (
-          <p className="text-xs text-[#E8CF88] neu-subcard border-[#C8A24A]/25 rounded-xl px-3.5 py-2.5">
+          <p className="text-xs text-[#CFAF64] neu-subcard border-[#A98436]/25 rounded-xl px-3.5 py-2.5">
             {importStatus}
           </p>
         )}
@@ -231,7 +231,7 @@ export function SettingsView({
             onClick={handleExportBackup}
             className="min-h-[42px] px-4 py-2 rounded-xl neu-btn text-xs sm:text-sm font-medium text-stone-100 inline-flex items-center gap-2"
           >
-            <Download className="w-4 h-4 text-[#DFC070]" />
+            <Download className="w-4 h-4 text-[#C4A050]" />
             <span>Export JSON Backup</span>
           </button>
 
@@ -240,7 +240,7 @@ export function SettingsView({
             onClick={() => fileInputRef.current?.click()}
             className="min-h-[42px] px-4 py-2 rounded-xl neu-btn text-xs sm:text-sm font-medium text-stone-100 inline-flex items-center gap-2"
           >
-            <Upload className="w-4 h-4 text-[#DFC070]" />
+            <Upload className="w-4 h-4 text-[#C4A050]" />
             <span>Restore Backup</span>
           </button>
           <input
@@ -268,7 +268,7 @@ export function SettingsView({
                   onResetAllData();
                   setConfirmReset(false);
                 }}
-                className="min-h-[42px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs sm:text-sm font-medium text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.14)]"
+                className="min-h-[42px] px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs sm:text-sm font-medium text-white shadow-[0_6px_14px_-4px_rgba(0,0,0,0.88)]"
               >
                 Confirm Erase All Data
               </button>

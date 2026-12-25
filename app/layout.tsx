@@ -1,8 +1,14 @@
 import type {Metadata} from 'next';
-import {Plus_Jakarta_Sans, Playfair_Display, IBM_Plex_Mono} from 'next/font/google';
+import {Inter, Manrope, Playfair_Display, IBM_Plex_Mono} from 'next/font/google';
 import './globals.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-heading',
+});
+
+const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
@@ -42,11 +48,11 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
     <html
       lang="en"
-      className={`dark ${plusJakarta.variable} ${playfair.variable} ${ibmPlexMono.variable}`}
+      className={`dark ${manrope.variable} ${inter.variable} ${playfair.variable} ${ibmPlexMono.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="bg-[#09090B] text-stone-100 font-sans antialiased selection:bg-[#C8A24A]/35 selection:text-white"
+        className="bg-[#09090B] text-stone-100 font-sans antialiased selection:bg-[#A98436]/35 selection:text-white"
       >
         {children}
       </body>

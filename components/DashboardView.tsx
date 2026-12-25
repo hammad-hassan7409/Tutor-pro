@@ -171,7 +171,7 @@ export function DashboardView({
       <div className="space-y-6">
         <section className="lux-card rounded-2xl p-6 sm:p-10 text-center max-w-2xl mx-auto mt-6">
           <div className="w-12 h-12 rounded-xl neu-icon-tile flex items-center justify-center mx-auto mb-4">
-            <Users className="w-6 h-6 text-[#DFC070]" />
+            <Users className="w-6 h-6 text-[#C4A050]" />
           </div>
           <h2 className="text-xl sm:text-2xl font-semibold text-stone-100 text-balance">
             Welcome to {data.settings.academyName}
@@ -195,7 +195,7 @@ export function DashboardView({
               onClick={onLoadSampleData}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl neu-btn text-stone-200 text-sm font-medium"
             >
-              <FileSpreadsheet className="w-4 h-4 text-[#DFC070]" />
+              <FileSpreadsheet className="w-4 h-4 text-[#C4A050]" />
               <span>Load Sample Batch (4 Students)</span>
             </button>
           </div>
@@ -218,16 +218,16 @@ export function DashboardView({
           <button
             type="button"
             onClick={() => onOpenStudentProgress(null)}
-            className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive border-[#C8A24A]/30 text-left min-h-[72px]"
+            className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive border-[#A98436]/30 text-left min-h-[72px]"
           >
             <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
-              <BarChart3 className="w-5 h-5 text-[#E8CF88]" />
+              <BarChart3 className="w-5 h-5 text-[#CFAF64]" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-stone-100 truncate">
                 Student Progress
               </p>
-              <p className="text-xs text-[#DFC070]/85 truncate">
+              <p className="text-xs text-[#C4A050]/85 truncate">
                 {decliningStudents.length > 0
                   ? `${decliningStudents.length} declining`
                   : 'Profiles & graphs'}
@@ -241,7 +241,7 @@ export function DashboardView({
             className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive text-left min-h-[72px]"
           >
             <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
-              <UserPlus className="w-5 h-5 text-[#DFC070]" />
+              <UserPlus className="w-5 h-5 text-[#C4A050]" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-stone-100 truncate">Add Student</p>
@@ -255,7 +255,7 @@ export function DashboardView({
             className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive text-left min-h-[72px]"
           >
             <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
-              <CreditCard className="w-5 h-5 text-[#DFC070]" />
+              <CreditCard className="w-5 h-5 text-[#C4A050]" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-stone-100 truncate">Manage Fees</p>
@@ -271,7 +271,7 @@ export function DashboardView({
             className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive text-left min-h-[72px]"
           >
             <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
-              <BookOpenCheck className="w-5 h-5 text-[#DFC070]" />
+              <BookOpenCheck className="w-5 h-5 text-[#C4A050]" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-stone-100 truncate">Enter Marks</p>
@@ -285,7 +285,7 @@ export function DashboardView({
             className="flex items-center gap-3 p-4 rounded-2xl lux-card-interactive text-left min-h-[72px]"
           >
             <div className="w-10 h-10 rounded-xl neu-icon-tile flex items-center justify-center shrink-0">
-              <CalendarCheck className="w-5 h-5 text-[#DFC070]" />
+              <CalendarCheck className="w-5 h-5 text-[#C4A050]" />
             </div>
             <div className="min-w-0">
               <p className="text-sm font-semibold text-stone-100 truncate">Attendance</p>
@@ -368,7 +368,7 @@ export function DashboardView({
 
         <div className="p-4 sm:p-5 rounded-2xl lux-card">
           <p className="text-xs text-stone-400">Latest Exam Average</p>
-          <p className="text-2xl font-bold text-[#DFC070] mt-1.5 font-mono tabular-nums">
+          <p className="text-2xl font-bold text-[#C4A050] mt-1.5 font-mono tabular-nums">
             {gradedStudents.length > 0 ? `${avgScore.toFixed(1)}%` : '—'}
           </p>
           <p className="text-xs text-stone-400 mt-1 truncate">
@@ -381,7 +381,7 @@ export function DashboardView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Pending & Overdue Fees Queue */}
         <section className="lg:col-span-7 lux-card rounded-2xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between gap-4">
+          <div className="px-5 py-4 border-b border-[#A98436]/15 flex items-center justify-between gap-4">
             <div>
               <h2 className="text-base font-semibold text-stone-100">
                 Pending Fee Follow-Ups
@@ -393,7 +393,7 @@ export function DashboardView({
             <button
               type="button"
               onClick={() => onNavigate('fees')}
-              className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap"
+              className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#C4A050] hover:text-[#D4B770] whitespace-nowrap"
             >
               View All Fees
             </button>
@@ -480,7 +480,7 @@ export function DashboardView({
         <div className="lg:col-span-5 space-y-6">
           {/* Latest Exam Results */}
           <section className="lux-card rounded-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between gap-4">
+            <div className="px-5 py-4 border-b border-[#A98436]/15 flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <h2 className="text-base font-semibold text-stone-100 truncate">
                   {latestExam ? latestExam.title : 'Exam Results'}
@@ -492,7 +492,7 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={() => onNavigate('marks')}
-                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#C4A050] hover:text-[#D4B770] whitespace-nowrap shrink-0"
               >
                 Marks Book
               </button>
@@ -532,7 +532,7 @@ export function DashboardView({
                       </p>
                       <p
                         className={`text-xs font-medium ${
-                          summary.passed ? 'text-[#DFC070]' : 'text-rose-400'
+                          summary.passed ? 'text-[#C4A050]' : 'text-rose-400'
                         }`}
                       >
                         Grade {summary.overallGrade}
@@ -546,7 +546,7 @@ export function DashboardView({
 
           {/* Today's Quick Attendance */}
           <section className="lux-card rounded-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between gap-4">
+            <div className="px-5 py-4 border-b border-[#A98436]/15 flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-base font-semibold text-stone-100">
                   Today&apos;s Attendance
@@ -558,7 +558,7 @@ export function DashboardView({
               <button
                 type="button"
                 onClick={() => onNavigate('attendance')}
-                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap"
+                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#C4A050] hover:text-[#D4B770] whitespace-nowrap"
               >
                 Full Register
               </button>
@@ -588,10 +588,10 @@ export function DashboardView({
                           className={`min-w-[32px] px-2.5 py-1.5 rounded-lg text-xs font-semibold capitalize ${
                             status === st
                               ? st === 'present'
-                                ? 'bg-emerald-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]'
+                                ? 'bg-emerald-600 text-white shadow-[-3px_-3px_8px_rgba(52,47,38,0.24),5px_8px_16px_rgba(0,0,0,0.88),0_6px_16px_-6px_rgba(169, 132, 54,0.3)]'
                                 : st === 'absent'
-                                  ? 'bg-rose-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]'
-                                  : 'bg-amber-600 text-white shadow-[inset_8px_8px_24px_rgba(0,0,0,0.62),inset_-6px_-6px_24px_rgba(255,255,255,0.16),inset_0_8px_24px_-12px_rgba(200,162,74,0.28)]'
+                                  ? 'bg-rose-600 text-white shadow-[-3px_-3px_8px_rgba(52,47,38,0.24),5px_8px_16px_rgba(0,0,0,0.88),0_6px_16px_-6px_rgba(169, 132, 54,0.3)]'
+                                  : 'bg-amber-600 text-white shadow-[-3px_-3px_8px_rgba(52,47,38,0.24),5px_8px_16px_rgba(0,0,0,0.88),0_6px_16px_-6px_rgba(169, 132, 54,0.3)]'
                               : 'neu-btn text-stone-400 hover:text-stone-100'
                           }`}
                         >

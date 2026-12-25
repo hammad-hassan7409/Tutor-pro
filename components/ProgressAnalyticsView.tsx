@@ -14,6 +14,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import {Student, TutorStoreData} from '@/types/tutor';
+import {LiquidSegmentedControl} from '@/components/LiquidSegmentedControl';
 import {
   computeStudentProgressReport,
   getTrendMeta,
@@ -126,7 +127,7 @@ function PerformanceLineChart({report}: {report: StudentProgressReport}) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-4 text-stone-300">
           <span className="inline-flex items-center gap-2">
-            <span className="w-3 h-0.5 bg-[#DFC070] inline-block" />
+            <span className="w-3 h-0.5 bg-[#C4A050] inline-block" />
             <span>{report.student.name}</span>
           </span>
           {classCoords.length > 0 && (
@@ -155,7 +156,7 @@ function PerformanceLineChart({report}: {report: StudentProgressReport}) {
       </div>
 
       {/* Responsive SVG Line & Area Chart */}
-      <div className="w-full overflow-x-auto">
+      <div className="w-full overflow-x-auto no-scrollbar">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="w-full h-auto min-w-[460px]"
@@ -164,8 +165,8 @@ function PerformanceLineChart({report}: {report: StudentProgressReport}) {
         >
           <defs>
             <linearGradient id="studentAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#D6B45E" stopOpacity="0.30" />
-              <stop offset="100%" stopColor="#D6B45E" stopOpacity="0.02" />
+              <stop offset="0%" stopColor="#BA9445" stopOpacity="0.30" />
+              <stop offset="100%" stopColor="#BA9445" stopOpacity="0.02" />
             </linearGradient>
           </defs>
 
@@ -215,7 +216,7 @@ function PerformanceLineChart({report}: {report: StudentProgressReport}) {
             <path
               d={studentLineD}
               fill="none"
-              stroke="#DFC070"
+              stroke="#C4A050"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -241,7 +242,7 @@ function PerformanceLineChart({report}: {report: StudentProgressReport}) {
                   cx={coord.x}
                   cy={coord.y}
                   r={isSelected ? 6 : 4.5}
-                  fill={isSelected ? '#E8CF88' : '#C8A24A'}
+                  fill={isSelected ? '#CFAF64' : '#A98436'}
                   stroke="#0E0E12"
                   strokeWidth="2"
                 />
@@ -410,7 +411,7 @@ export function ProgressAnalyticsView({
         {/* Student Profile Header Banner */}
         <section className="lux-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full neu-icon-tile border-2 border-[#DFC070]/50 flex items-center justify-center text-lg sm:text-xl font-bold text-[#E8CF88] shrink-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full neu-icon-tile border-2 border-[#C4A050]/50 flex items-center justify-center text-lg sm:text-xl font-bold text-[#CFAF64] shrink-0">
               {getInitials(student.name)}
             </div>
             <div className="min-w-0">
@@ -418,7 +419,7 @@ export function ProgressAnalyticsView({
                 <h2 className="text-xl sm:text-2xl font-bold text-stone-100 truncate">
                   {student.name}
                 </h2>
-                <span className="text-xs font-mono text-[#DFC070]">
+                <span className="text-xs font-mono text-[#C4A050]">
                   @{student.rollNo}
                 </span>
               </div>
@@ -517,7 +518,7 @@ export function ProgressAnalyticsView({
 
           <div className="p-4 sm:p-5 rounded-2xl lux-card">
             <p className="text-xs text-stone-400">Highest Test Score</p>
-            <p className="text-2xl font-bold text-[#DFC070] mt-1.5 font-mono tabular-nums">
+            <p className="text-2xl font-bold text-[#C4A050] mt-1.5 font-mono tabular-nums">
               {selectedReport.highestTest
                 ? `${selectedReport.highestTest.percentage.toFixed(1)}%`
                 : '—'}
@@ -612,7 +613,7 @@ export function ProgressAnalyticsView({
                         className={`h-full rounded-full ${
                           sub.needsImprovement
                             ? 'bg-gradient-to-r from-rose-600 to-rose-400'
-                            : 'bg-gradient-to-r from-[#B89038] to-[#E2C374]'
+                            : 'bg-gradient-to-r from-[#967028] to-[#C8A555]'
                         }`}
                         style={{
                           width: `${Math.min(100, Math.max(0, sub.averagePct))}%`,
@@ -692,7 +693,7 @@ export function ProgressAnalyticsView({
 
         {/* Last 5 Test Results Table */}
         <section className="lux-card rounded-2xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between gap-3">
+          <div className="px-5 py-4 border-b border-[#A98436]/15 flex items-center justify-between gap-3">
             <div>
               <h3 className="text-base font-semibold text-stone-100">
                 {showAllTests
@@ -707,7 +708,7 @@ export function ProgressAnalyticsView({
               <button
                 type="button"
                 onClick={() => setShowAllTests((v) => !v)}
-                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] whitespace-nowrap"
+                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#C4A050] hover:text-[#D4B770] whitespace-nowrap"
               >
                 {showAllTests ? 'Show Last 5 Only' : 'View All Tests'}
               </button>
@@ -719,7 +720,7 @@ export function ProgressAnalyticsView({
               No test marks recorded for {student.name} yet.
             </div>
           ) : (
-            <div className="overflow-x-auto p-3">
+            <div className="overflow-x-auto no-scrollbar p-3">
               <table className="w-full text-left border-separate border-spacing-y-2">
                 <thead>
                   <tr className="text-xs font-medium text-stone-400">
@@ -752,7 +753,7 @@ export function ProgressAnalyticsView({
                       </td>
                       <td
                         className={`py-3 px-4 text-center font-semibold ${
-                          t.passed ? 'text-[#DFC070]' : 'text-rose-400'
+                          t.passed ? 'text-[#C4A050]' : 'text-rose-400'
                         }`}
                       >
                         {t.grade}
@@ -780,7 +781,7 @@ export function ProgressAnalyticsView({
                         <button
                           type="button"
                           onClick={() => onOpenResultCard(student, t.examId)}
-                          className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] hover:text-[#ECD48E] inline-flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#C4A050] hover:text-[#D4B770] inline-flex items-center gap-1.5"
                         >
                           <Award className="w-3.5 h-3.5" />
                           <span>Card</span>
@@ -840,42 +841,31 @@ export function ProgressAnalyticsView({
 
       {/* Search & Filters */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-center gap-2 overflow-x-auto py-1 px-0.5">
-          {(
-            [
-              {id: 'all', label: `All Profiles (${reports.length})`},
-              {
-                id: 'declining',
-                label: `Declining (${
-                  reports.filter(
-                    (r) =>
-                      r.trend === 'continuously_declining' ||
-                      r.trend === 'declining'
-                  ).length
-                })`,
-              },
-              {
-                id: 'improving',
-                label: `Improving (${
-                  reports.filter((r) => r.trend === 'improving').length
-                })`,
-              },
-            ] as const
-          ).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setTrendFilter(tab.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs whitespace-nowrap ${
-                trendFilter === tab.id
-                  ? 'lux-btn-primary text-[#120F08] font-semibold'
-                  : 'neu-btn font-medium text-stone-300 hover:text-stone-100'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        <LiquidSegmentedControl
+          options={[
+            {id: 'all', label: `All Profiles (${reports.length})`},
+            {
+              id: 'declining',
+              label: `Declining (${
+                reports.filter(
+                  (r) =>
+                    r.trend === 'continuously_declining' ||
+                    r.trend === 'declining'
+                ).length
+              })`,
+            },
+            {
+              id: 'improving',
+              label: `Improving (${
+                reports.filter((r) => r.trend === 'improving').length
+              })`,
+            },
+          ]}
+          value={trendFilter}
+          onChange={setTrendFilter}
+          layoutId="progressTrendFilterIndicator"
+          ariaLabel="Filter student profiles by trend"
+        />
 
         <div className="flex flex-col sm:flex-row gap-2.5 flex-1 lg:max-w-lg">
           {classOptions.length > 0 && (
@@ -883,7 +873,7 @@ export function ProgressAnalyticsView({
               value={classFilter}
               onChange={(e) => setClassFilter(e.target.value)}
               aria-label="Filter profiles by class"
-              className="px-3.5 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-sm text-stone-200"
+              className="px-3.5 py-2 rounded-xl neu-input border border-[#A98436]/20 focus:border-[#C4A050] text-sm text-stone-200"
             >
               <option value="all">All Classes</option>
               {classOptions.map((c) => (
@@ -901,7 +891,7 @@ export function ProgressAnalyticsView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search student profile or ID..."
-              className="w-full pl-10 pr-3.5 py-2 rounded-xl neu-input border border-[#C8A24A]/20 focus:border-[#DFC070] text-sm text-stone-100 placeholder:text-stone-500"
+              className="w-full pl-10 pr-3.5 py-2 rounded-xl neu-input border border-[#A98436]/20 focus:border-[#C4A050] text-sm text-stone-100 placeholder:text-stone-500"
             />
           </div>
         </div>
@@ -910,7 +900,7 @@ export function ProgressAnalyticsView({
       {/* Social-Media-Style Student Profile Grid */}
       {reports.length === 0 ? (
         <div className="lux-card rounded-2xl p-10 text-center">
-          <BarChart3 className="w-8 h-8 text-[#DFC070] mx-auto mb-3" />
+          <BarChart3 className="w-8 h-8 text-[#C4A050] mx-auto mb-3" />
           <p className="text-sm font-medium text-stone-100">No student profiles yet</p>
           <p className="text-xs text-stone-400 mt-1">
             Enroll students and enter exam marks to view individual progress analytics.
@@ -948,7 +938,7 @@ export function ProgressAnalyticsView({
                       className={`w-12 h-12 rounded-full neu-icon-tile flex items-center justify-center text-sm font-bold shrink-0 border-2 ${
                         isContinuousDecline
                           ? 'border-rose-500/50 text-rose-200'
-                          : 'border-[#DFC070]/50 text-[#E8CF88]'
+                          : 'border-[#C4A050]/50 text-[#CFAF64]'
                       }`}
                     >
                       {getInitials(student.name)}
@@ -957,7 +947,7 @@ export function ProgressAnalyticsView({
                       <h3 className="text-base font-semibold text-stone-100 truncate">
                         {student.name}
                       </h3>
-                      <p className="text-xs font-mono text-[#DFC070] truncate">
+                      <p className="text-xs font-mono text-[#C4A050] truncate">
                         @{student.rollNo}
                       </p>
                       <p className="text-xs text-stone-400 truncate mt-0.5">
@@ -968,7 +958,7 @@ export function ProgressAnalyticsView({
                 </div>
 
                 {/* Social-Style Profile Stats Strip */}
-                <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#C8A24A]/15 text-center">
+                <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#A98436]/15 text-center">
                   <div>
                     <p className="text-base font-bold font-mono tabular-nums text-stone-100">
                       {report.testsTaken > 0
@@ -1011,7 +1001,7 @@ export function ProgressAnalyticsView({
                     <TrendIcon trend={report.trend} className="w-3.5 h-3.5" />
                     <span>{trendMeta.label}</span>
                   </span>
-                  <span className="text-[#DFC070] font-medium">
+                  <span className="text-[#C4A050] font-medium">
                     Open Dashboard →
                   </span>
                 </div>

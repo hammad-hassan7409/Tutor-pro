@@ -71,7 +71,7 @@ export function StudentDetailModal({
         className="w-full sm:max-w-2xl neu-modal rounded-t-2xl sm:rounded-2xl max-h-[90vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 py-4 border-b border-[#C8A24A]/15 flex items-center justify-between gap-4">
+        <div className="px-5 py-4 border-b border-[#A98436]/15 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h2 className="text-lg font-semibold text-stone-100 truncate">
               {student.name}
@@ -113,7 +113,7 @@ export function StudentDetailModal({
                 )}
                 <a
                   href={`tel:${student.parentPhone}`}
-                  className="px-2.5 py-1 rounded-lg neu-btn inline-flex items-center gap-1 text-xs font-medium text-[#DFC070]"
+                  className="px-2.5 py-1 rounded-lg neu-btn inline-flex items-center gap-1 text-xs font-medium text-[#C4A050]"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Call</span>
@@ -151,7 +151,7 @@ export function StudentDetailModal({
               <button
                 type="button"
                 onClick={() => onOpenFullAnalytics(student.id)}
-                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#DFC070] inline-flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-xl neu-btn text-xs font-medium text-[#C4A050] inline-flex items-center gap-1.5"
               >
                 <BarChart3 className="w-3.5 h-3.5" />
                 <span>Full Analytics &amp; Graph</span>
@@ -183,7 +183,7 @@ export function StudentDetailModal({
                           <p className="text-sm font-semibold font-mono tabular-nums text-stone-100">
                             {summary.overallPercentage.toFixed(1)}%
                           </p>
-                          <p className="text-xs text-[#DFC070] font-medium">
+                          <p className="text-xs text-[#C4A050] font-medium">
                             Grade {summary.overallGrade}
                           </p>
                         </div>
@@ -201,7 +201,7 @@ export function StudentDetailModal({
                       <div
                         className={`h-full rounded-full ${
                           summary.passed
-                            ? 'bg-gradient-to-r from-[#B89038] to-[#E2C374]'
+                            ? 'bg-gradient-to-r from-[#967028] to-[#C8A555]'
                             : 'bg-gradient-to-r from-rose-600 to-rose-400'
                         }`}
                         style={{

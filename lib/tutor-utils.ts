@@ -148,7 +148,7 @@ export function getFeeStatusClasses(status: FeeStatus): string {
     case 'pending':
       return 'text-amber-300';
     case 'partial':
-      return 'text-[#DFC070]';
+      return 'text-[#C4A050]';
     case 'overdue':
       return 'text-rose-400';
     case 'waived':
