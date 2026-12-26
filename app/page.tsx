@@ -1,7 +1,6 @@
 'use client';
 
 import React, {useMemo, useState} from 'react';
-import {AnimatePresence, motion} from 'motion/react';
 import {useTutorStore} from '@/hooks/use-tutor-store';
 import {FeeStatus, Student, TabView} from '@/types/tutor';
 import {AppShell} from '@/components/AppShell';
@@ -39,12 +38,22 @@ export default function HomePage() {
   } = useTutorStore();
 
   const [activeTab, setActiveTab] = useState<TabView>('dashboard');
+  const [visitedTabs, setVisitedTabs] = useState<Record<TabView, boolean>>({
+    dashboard: true,
+    students: false,
+    progress: false,
+    fees: false,
+    marks: false,
+    attendance: false,
+    settings: false,
+  });
   const [progressStudentId, setProgressStudentId] = useState<string | null>(
     null
   );
   const [feeInitialFilter, setFeeInitialFilter] = useState<'all' | FeeStatus>(
     'all'
   );
+  const [feeFilterSeq, setFeeFilterSeq] = useState(0);
   const [studentModalOpen, setStudentModalOpen] = useState(false);
   const [editingStudent, setEditingStudent] = useState<Student | null>(null);
   const [detailStudent, setDetailStudent] = useState<Student | null>(null);
@@ -84,25 +93,28 @@ export default function HomePage() {
     setResultCardTarget({studentId: student.id, examId});
   };
 
+  const switchTab = (tab: TabView) => {
+    setActiveTab(tab);
+    setVisitedTabs((prev) => (prev[tab] ? prev : {...prev, [tab]: true}));
+  };
+
   const handleOpenStudentProgress = (studentId: string | null) => {
     setDetailStudent(null);
     setProgressStudentId(studentId);
-    setActiveTab('progress');
+    switchTab('progress');
   };
 
   const handleOpenPendingFees = () => {
     setFeeInitialFilter('pending');
-    setActiveTab('fees');
+    setFeeFilterSeq((n) => n + 1);
+    switchTab('fees');
   };
 
   const handleTabChange = (tab: TabView) => {
     if (tab === 'progress') {
       setProgressStudentId(null);
     }
-    if (tab === 'fees') {
-      setFeeInitialFilter('all');
-    }
-    setActiveTab(tab);
+    switchTab(tab);
   };
 
   const activeResultStudent = resultCardTarget
@@ -131,92 +143,96 @@ export default function HomePage() {
         settings={data.settings}
         onAddStudent={handleOpenAddStudent}
       >
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{opacity: 0, y: 6}}
-            animate={{opacity: 1, y: 0}}
-            exit={{opacity: 0, y: -4}}
-            transition={{duration: 0.16, ease: [0.16, 1, 0.3, 1]}}
-          >
-            {activeTab === 'dashboard' && (
-              <DashboardView
-                data={data}
-                onNavigate={handleTabChange}
-                onOpenAddStudent={handleOpenAddStudent}
-                onLoadSampleData={loadSampleData}
-                onUpdateFeeStatus={upsertFeeRecord}
-                onOpenResultCard={handleOpenResultCard}
-                onSetAttendance={setAttendance}
-                onOpenStudentProgress={handleOpenStudentProgress}
-                onOpenPendingFees={handleOpenPendingFees}
-              />
-            )}
+        {visitedTabs.dashboard && (
+          <div className={activeTab === 'dashboard' ? 'td-tab-enter' : 'hidden'}>
+            <DashboardView
+              data={data}
+              onNavigate={handleTabChange}
+              onOpenAddStudent={handleOpenAddStudent}
+              onLoadSampleData={loadSampleData}
+              onUpdateFeeStatus={upsertFeeRecord}
+              onOpenResultCard={handleOpenResultCard}
+              onSetAttendance={setAttendance}
+              onOpenStudentProgress={handleOpenStudentProgress}
+              onOpenPendingFees={handleOpenPendingFees}
+            />
+          </div>
+        )}
 
-            {activeTab === 'students' && (
-              <StudentsView
-                data={data}
-                onAddStudent={handleOpenAddStudent}
-                onEditStudent={handleEditStudent}
-                onDeleteStudent={deleteStudent}
-                onViewStudentDetail={setDetailStudent}
-                onOpenResultCard={handleOpenResultCard}
-              />
-            )}
+        {visitedTabs.students && (
+          <div className={activeTab === 'students' ? 'td-tab-enter' : 'hidden'}>
+            <StudentsView
+              data={data}
+              onAddStudent={handleOpenAddStudent}
+              onEditStudent={handleEditStudent}
+              onDeleteStudent={deleteStudent}
+              onViewStudentDetail={setDetailStudent}
+              onOpenResultCard={handleOpenResultCard}
+            />
+          </div>
+        )}
 
-            {activeTab === 'progress' && (
-              <ProgressAnalyticsView
-                data={data}
-                selectedStudentId={progressStudentId}
-                onSelectStudent={setProgressStudentId}
-                onOpenResultCard={handleOpenResultCard}
-              />
-            )}
+        {visitedTabs.progress && (
+          <div className={activeTab === 'progress' ? 'td-tab-enter' : 'hidden'}>
+            <ProgressAnalyticsView
+              data={data}
+              selectedStudentId={progressStudentId}
+              onSelectStudent={setProgressStudentId}
+              onOpenResultCard={handleOpenResultCard}
+            />
+          </div>
+        )}
 
-            {activeTab === 'fees' && (
-              <FeesView
-                key={`fees-${feeInitialFilter}`}
-                data={data}
-                initialStatusFilter={feeInitialFilter}
-                onUpsertFee={upsertFeeRecord}
-                onUpdateStudentDefaultFee={(studentId, monthlyFee) =>
-                  updateStudent(studentId, {monthlyFee})
-                }
-              />
-            )}
+        {visitedTabs.fees && (
+          <div className={activeTab === 'fees' ? 'td-tab-enter' : 'hidden'}>
+            <FeesView
+              key={`fees-${feeFilterSeq}`}
+              data={data}
+              initialStatusFilter={feeInitialFilter}
+              onUpsertFee={upsertFeeRecord}
+              onUpdateStudentDefaultFee={(studentId, monthlyFee) =>
+                updateStudent(studentId, {monthlyFee})
+              }
+            />
+          </div>
+        )}
 
-            {activeTab === 'marks' && (
-              <MarksView
-                data={data}
-                onCreateExam={createExam}
-                onDeleteExam={deleteExam}
-                onSaveStudentMarks={saveStudentExamMarks}
-                onSaveBulkSubjectMarks={saveBulkSubjectMarks}
-                onAddSubjectToStudent={addSubjectToStudent}
-                onOpenResultCard={handleOpenResultCard}
-              />
-            )}
+        {visitedTabs.marks && (
+          <div className={activeTab === 'marks' ? 'td-tab-enter' : 'hidden'}>
+            <MarksView
+              data={data}
+              onCreateExam={createExam}
+              onDeleteExam={deleteExam}
+              onSaveStudentMarks={saveStudentExamMarks}
+              onSaveBulkSubjectMarks={saveBulkSubjectMarks}
+              onAddSubjectToStudent={addSubjectToStudent}
+              onOpenResultCard={handleOpenResultCard}
+            />
+          </div>
+        )}
 
-            {activeTab === 'attendance' && (
-              <AttendanceView
-                data={data}
-                onSetAttendance={setAttendance}
-                onMarkAllPresent={markAllPresent}
-              />
-            )}
+        {visitedTabs.attendance && (
+          <div className={activeTab === 'attendance' ? 'td-tab-enter' : 'hidden'}>
+            <AttendanceView
+              data={data}
+              onSetAttendance={setAttendance}
+              onMarkAllPresent={markAllPresent}
+            />
+          </div>
+        )}
 
-            {activeTab === 'settings' && (
-              <SettingsView
-                key={JSON.stringify(data.settings)}
-                data={data}
-                onUpdateSettings={updateSettings}
-                onLoadSampleData={loadSampleData}
-                onImportData={importStoreData}
-                onResetAllData={resetAllData}
-              />
-            )}
-          </motion.div>
-        </AnimatePresence>
+        {visitedTabs.settings && (
+          <div className={activeTab === 'settings' ? 'td-tab-enter' : 'hidden'}>
+            <SettingsView
+              key={JSON.stringify(data.settings)}
+              data={data}
+              onUpdateSettings={updateSettings}
+              onLoadSampleData={loadSampleData}
+              onImportData={importStoreData}
+              onResetAllData={resetAllData}
+            />
+          </div>
+        )}
       </AppShell>
 
       <StudentFormModal

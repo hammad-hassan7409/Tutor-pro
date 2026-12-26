@@ -1,7 +1,7 @@
 'use client';
 
 import React, {useState} from 'react';
-import {AnimatePresence, motion} from 'motion/react';
+import {motion} from 'motion/react';
 import {
   BarChart3,
   BookOpenCheck,
@@ -70,7 +70,7 @@ export function AppShell({
   return (
     <div className="min-h-screen text-stone-100 flex flex-col md:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 neu-sidebar backdrop-blur-xl z-30">
+      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 neu-sidebar z-30">
         <div className="px-5 h-16 flex items-center gap-3 border-b border-[#A98436]/15">
           <div className="w-9 h-9 rounded-xl lux-btn-primary flex items-center justify-center shrink-0">
             <GraduationCap className="w-5 h-5 text-[#120F08]" />
@@ -129,7 +129,7 @@ export function AppShell({
       {/* Main Content Area */}
       <div className="flex-1 md:pl-64 flex flex-col min-h-screen">
         {/* Top Bar (Compact 56px) */}
-        <header className="sticky top-0 z-20 h-14 neu-topbar backdrop-blur-xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-20 h-14 neu-topbar px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <div className="md:hidden w-8 h-8 rounded-xl lux-btn-primary flex items-center justify-center shrink-0">
               <GraduationCap className="w-4 h-4 text-[#120F08]" />
@@ -156,7 +156,7 @@ export function AppShell({
         </main>
       </div>
 
-      {/* Reference-Inspired Floating Bottom Navigation Bar (Mobile Only) */}
+      {/* Reference-Inspired Floating Bottom Navigation Bar (Mobile Only — 100% GPU-Composited CSS) */}
       <nav
         aria-label="Mobile navigation"
         className="md:hidden fixed bottom-3 inset-x-3 max-w-[392px] mx-auto z-40"
@@ -164,175 +164,193 @@ export function AppShell({
       >
         <div className="td-dock-shell rounded-[24px] p-[7px] flex items-center gap-[9px]">
           {/* Left Elevated Capsule containing Dashboard, Students, Fees, Marks */}
-          <div className="td-dock-bar flex-1 h-[54px] rounded-[18px] flex items-center px-1 relative overflow-hidden">
-            {MOBILE_PRIMARY_TABS.map((item, idx) => {
-              const Icon = item.icon;
-              const isActive = activeTab === item.id && !moreSheetOpen;
-              return (
-                <React.Fragment key={item.id}>
-                  {idx > 0 && (
-                    <span
-                      aria-hidden="true"
-                      className="w-px h-7 shrink-0 bg-gradient-to-b from-transparent via-white/[0.12] to-transparent"
-                    />
-                  )}
-                  <motion.button
-                    type="button"
-                    whileTap={{scale: 0.92}}
-                    transition={{type: 'spring', stiffness: 520, damping: 32}}
-                    aria-label={item.label}
-                    aria-current={isActive ? 'page' : undefined}
-                    title={item.label}
-                    onClick={() => {
-                      setMoreSheetOpen(false);
-                      onTabChange(item.id);
-                    }}
-                    className="relative flex-1 h-full flex flex-col items-center justify-center gap-1.5 cursor-pointer group"
-                  >
-                    <Icon
-                      className={`w-[21px] h-[21px] transition-colors duration-200 ${
-                        isActive
-                          ? 'text-[#F5F2EB] stroke-[1.9]'
-                          : 'text-stone-400 group-hover:text-stone-200 stroke-[1.6]'
-                      }`}
-                    />
-                    <span className="sr-only">{item.label}</span>
+          {(() => {
+            const activePrimaryIndex = moreSheetOpen
+              ? -1
+              : MOBILE_PRIMARY_TABS.findIndex((item) => item.id === activeTab);
+            const hasActivePrimary = activePrimaryIndex >= 0;
 
-                    {/* Gliding brushed-gold active underline bar / quiet inactive dash */}
-                    <span className="relative w-6 h-[2.5px] flex items-center justify-center">
+            return (
+              <div className="td-dock-bar flex-1 h-[54px] rounded-[18px] relative grid grid-cols-4 items-center">
+                {/* Static subtle vertical hairline dividers aligned cleanly to 25% / 50% / 75% */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 -translate-y-1/2 left-1/4 w-px h-7 bg-gradient-to-b from-transparent via-white/[0.12] to-transparent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 -translate-y-1/2 left-2/4 w-px h-7 bg-gradient-to-b from-transparent via-white/[0.12] to-transparent"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 -translate-y-1/2 left-3/4 w-px h-7 bg-gradient-to-b from-transparent via-white/[0.12] to-transparent"
+                />
+
+                {/* Pure CSS compositor-thread sliding brushed-gold indicator (never blocked by React/JS) */}
+                <div
+                  aria-hidden="true"
+                  className="td-dock-slider pointer-events-none absolute inset-y-0 left-0 w-1/4 flex flex-col items-center justify-center gap-1.5"
+                  style={{
+                    transform: `translate3d(${(hasActivePrimary ? activePrimaryIndex : 0) * 100}%, 0, 0)`,
+                    opacity: hasActivePrimary ? 1 : 0,
+                  }}
+                >
+                  {/* Soft warm champagne glow behind active icon */}
+                  <span className="absolute inset-x-1.5 inset-y-1 rounded-[14px] bg-[radial-gradient(ellipse_80%_65%_at_50%_95%,rgba(196,160,80,0.22),transparent_72%)]" />
+                  {/* Invisible spacer matching icon height for exact sub-pixel dash alignment */}
+                  <span className="w-[21px] h-[21px] shrink-0" />
+                  {/* Gliding brushed-gold active underline bar */}
+                  <span className="relative w-6 h-[2.5px] rounded-full td-dock-glow-bar" />
+                </div>
+
+                {MOBILE_PRIMARY_TABS.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeTab === item.id && !moreSheetOpen;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-label={item.label}
+                      aria-current={isActive ? 'page' : undefined}
+                      title={item.label}
+                      onClick={() => {
+                        setMoreSheetOpen(false);
+                        if (activeTab !== item.id) {
+                          onTabChange(item.id);
+                        }
+                      }}
+                      className="td-dock-btn relative z-10 w-full h-full flex flex-col items-center justify-center gap-1.5 cursor-pointer select-none"
+                    >
+                      <Icon
+                        className={`w-[21px] h-[21px] transition-[color,transform] duration-200 ease-out ${
+                          isActive
+                            ? 'text-[#F5F2EB] stroke-[1.9] -translate-y-[1px] scale-[1.04]'
+                            : 'text-stone-400 stroke-[1.6] scale-100'
+                        }`}
+                      />
+                      <span className="sr-only">{item.label}</span>
+
+                      {/* Subtle quiet inactive dash aligned identically with gliding bar */}
                       <span
                         aria-hidden="true"
-                        className="w-full h-full rounded-full bg-white/[0.08]"
+                        className={`w-6 h-[2.5px] rounded-full transition-opacity duration-150 ${
+                          isActive ? 'opacity-0' : 'opacity-100 bg-white/[0.08]'
+                        }`}
                       />
-                      {isActive && (
-                        <motion.span
-                          layoutId="mobileDockActiveBar"
-                          transition={{
-                            type: 'spring',
-                            stiffness: 420,
-                            damping: 30,
-                            mass: 0.72,
-                          }}
-                          className="absolute inset-0 rounded-full td-dock-glow-bar"
-                        />
-                      )}
-                    </span>
-                  </motion.button>
-                </React.Fragment>
-              );
-            })}
-          </div>
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })()}
 
           {/* Right Rounded-Square "More" Button with Metallic Brushed-Gold Rim */}
-          <motion.button
+          <button
             type="button"
-            whileTap={{scale: 0.93}}
-            transition={{type: 'spring', stiffness: 520, damping: 30}}
             aria-label="More"
             aria-expanded={moreSheetOpen}
             title="More"
             onClick={() => setMoreSheetOpen((v) => !v)}
-            className={`td-dock-more-ring w-[54px] h-[54px] shrink-0 rounded-[18px] p-[3.5px] cursor-pointer relative ${
+            className={`td-dock-more-ring w-[54px] h-[54px] shrink-0 rounded-[18px] p-[3.5px] cursor-pointer relative select-none ${
               isMoreActive ? 'brightness-110' : ''
             }`}
           >
             <div className="td-dock-more-core w-full h-full rounded-[14.5px] flex items-center justify-center">
-              {moreSheetOpen ? (
-                <X className="w-[22px] h-[22px] text-[#C4A050] stroke-[1.9]" />
-              ) : (
-                <Equal className="w-[22px] h-[22px] text-[#F5F2EB] stroke-[1.9]" />
-              )}
+              <span
+                className="flex items-center justify-center transition-transform duration-200 ease-out"
+                style={{transform: moreSheetOpen ? 'rotate(90deg)' : 'rotate(0deg)'}}
+              >
+                {moreSheetOpen ? (
+                  <X className="w-[22px] h-[22px] text-[#C4A050] stroke-[1.9]" />
+                ) : (
+                  <Equal className="w-[22px] h-[22px] text-[#F5F2EB] stroke-[1.9]" />
+                )}
+              </span>
             </div>
             <span className="sr-only">More</span>
-          </motion.button>
+          </button>
         </div>
       </nav>
 
-      {/* Mobile "More" Bottom Sheet with Smooth Spring Animation */}
-      <AnimatePresence>
-        {moreSheetOpen && (
-          <motion.div
-            initial={{opacity: 0}}
-            animate={{opacity: 1}}
-            exit={{opacity: 0}}
-            transition={{duration: 0.2}}
-            className="md:hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-end"
-            onClick={() => setMoreSheetOpen(false)}
-          >
-            <motion.div
-              initial={{y: '100%'}}
-              animate={{y: 0}}
-              exit={{y: '100%'}}
-              transition={{type: 'spring', stiffness: 380, damping: 34, mass: 0.85}}
-              className="w-full neu-modal rounded-t-3xl p-5 pb-28 space-y-3"
-              onClick={(e) => e.stopPropagation()}
+      {/* Mobile "More" Bottom Sheet — Pure GPU-Composited CSS Slide (zero backdrop-blur lag) */}
+      <div
+        aria-hidden={!moreSheetOpen}
+        className={`td-sheet-backdrop md:hidden fixed inset-0 z-50 bg-black/78 flex items-end ${
+          moreSheetOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        onClick={() => setMoreSheetOpen(false)}
+      >
+        <div
+          className="td-sheet-panel w-full neu-modal rounded-t-3xl p-5 pb-28 space-y-3"
+          style={{
+            transform: moreSheetOpen ? 'translate3d(0, 0, 0)' : 'translate3d(0, 100%, 0)',
+          }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="mx-auto w-10 h-1 rounded-full bg-[#BA9445]/40 mb-1" />
+          <div className="flex items-center justify-between pb-3 border-b border-[#A98436]/15">
+            <p className="font-heading text-sm font-bold text-stone-100">
+              {settings.academyName}
+            </p>
+            <button
+              type="button"
+              onClick={() => setMoreSheetOpen(false)}
+              className="min-h-[40px] min-w-[40px] rounded-xl neu-btn flex items-center justify-center text-stone-400 hover:text-stone-100 cursor-pointer"
+              aria-label="Close menu"
             >
-              <div className="mx-auto w-10 h-1 rounded-full bg-stone-600/60 mb-1" />
-              <div className="flex items-center justify-between pb-3 border-b border-[#A98436]/15">
-                <p className="font-heading text-sm font-bold text-stone-100">
-                  {settings.academyName}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setMoreSheetOpen(false)}
-                  className="min-h-[40px] min-w-[40px] rounded-xl neu-btn flex items-center justify-center text-stone-400 hover:text-stone-100 cursor-pointer"
-                  aria-label="Close menu"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
+              <X className="w-5 h-5" />
+            </button>
+          </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  onTabChange('progress');
-                  setMoreSheetOpen(false);
-                }}
-                className={`w-full min-h-[48px] flex items-center gap-3 px-4 rounded-xl text-sm font-heading cursor-pointer ${
-                  activeTab === 'progress'
-                    ? 'lux-btn-primary text-[#120F08] font-bold'
-                    : 'neu-btn font-semibold text-stone-200'
-                }`}
-              >
-                <BarChart3 className="w-5 h-5" />
-                <span>Student Progress Analytics</span>
-              </button>
+          <button
+            type="button"
+            onClick={() => {
+              onTabChange('progress');
+              setMoreSheetOpen(false);
+            }}
+            className={`w-full min-h-[48px] flex items-center gap-3 px-4 rounded-xl text-sm font-heading cursor-pointer ${
+              activeTab === 'progress'
+                ? 'lux-btn-primary text-[#120F08] font-bold'
+                : 'neu-btn font-semibold text-stone-200'
+            }`}
+          >
+            <BarChart3 className="w-5 h-5" />
+            <span>Student Progress Analytics</span>
+          </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  onTabChange('attendance');
-                  setMoreSheetOpen(false);
-                }}
-                className={`w-full min-h-[48px] flex items-center gap-3 px-4 rounded-xl text-sm font-heading cursor-pointer ${
-                  activeTab === 'attendance'
-                    ? 'lux-btn-primary text-[#120F08] font-bold'
-                    : 'neu-btn font-semibold text-stone-200'
-                }`}
-              >
-                <CalendarCheck className="w-5 h-5" />
-                <span>Daily Attendance</span>
-              </button>
+          <button
+            type="button"
+            onClick={() => {
+              onTabChange('attendance');
+              setMoreSheetOpen(false);
+            }}
+            className={`w-full min-h-[48px] flex items-center gap-3 px-4 rounded-xl text-sm font-heading cursor-pointer ${
+              activeTab === 'attendance'
+                ? 'lux-btn-primary text-[#120F08] font-bold'
+                : 'neu-btn font-semibold text-stone-200'
+            }`}
+          >
+            <CalendarCheck className="w-5 h-5" />
+            <span>Daily Attendance</span>
+          </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  onTabChange('settings');
-                  setMoreSheetOpen(false);
-                }}
-                className={`w-full min-h-[48px] flex items-center gap-3 px-4 rounded-xl text-sm font-heading cursor-pointer ${
-                  activeTab === 'settings'
-                    ? 'lux-btn-primary text-[#120F08] font-bold'
-                    : 'neu-btn font-semibold text-stone-200'
-                }`}
-              >
-                <Settings className="w-5 h-5" />
-                <span>Academy Settings &amp; Backup</span>
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          <button
+            type="button"
+            onClick={() => {
+              onTabChange('settings');
+              setMoreSheetOpen(false);
+            }}
+            className={`w-full min-h-[48px] flex items-center gap-3 px-4 rounded-xl text-sm font-heading cursor-pointer ${
+              activeTab === 'settings'
+                ? 'lux-btn-primary text-[#120F08] font-bold'
+                : 'neu-btn font-semibold text-stone-200'
+            }`}
+          >
+            <Settings className="w-5 h-5" />
+            <span>Academy Settings &amp; Backup</span>
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, {useMemo} from 'react';
 import {
   AlertTriangle,
   BarChart3,
@@ -67,26 +67,34 @@ export function DashboardView({
 }: DashboardViewProps) {
   const currentMonth = getCurrentMonthKey();
   const today = getTodayDateKey();
-  const activeStudents = data.students.filter((s) => s.active);
+  const activeStudents = useMemo(
+    () => data.students.filter((s) => s.active),
+    [data.students]
+  );
 
   // Fee Calculations for current month
-  const feeRows = activeStudents.map((student) => {
-    const record = data.feeRecords.find(
-      (f) => f.studentId === student.id && f.month === currentMonth
-    );
-    const amountDue = record ? record.amountDue : student.monthlyFee;
-    const amountPaid = record ? record.amountPaid : 0;
-    const status: FeeStatus = record ? record.status : 'pending';
-    const remaining = status === 'waived' ? 0 : Math.max(0, amountDue - amountPaid);
-    return {
-      student,
-      record,
-      amountDue,
-      amountPaid,
-      status,
-      remaining,
-    };
-  });
+  const feeRows = useMemo(
+    () =>
+      activeStudents.map((student) => {
+        const record = data.feeRecords.find(
+          (f) => f.studentId === student.id && f.month === currentMonth
+        );
+        const amountDue = record ? record.amountDue : student.monthlyFee;
+        const amountPaid = record ? record.amountPaid : 0;
+        const status: FeeStatus = record ? record.status : 'pending';
+        const remaining =
+          status === 'waived' ? 0 : Math.max(0, amountDue - amountPaid);
+        return {
+          student,
+          record,
+          amountDue,
+          amountPaid,
+          status,
+          remaining,
+        };
+      }),
+    [activeStudents, data.feeRecords, currentMonth]
+  );
 
   const totalExpected = feeRows.reduce(
     (sum, row) => sum + (row.status === 'waived' ? 0 : row.amountDue),
@@ -97,28 +105,40 @@ export function DashboardView({
   const collectionPct =
     totalExpected > 0 ? Math.round((totalCollected / totalExpected) * 100) : 0;
 
-  const unpaidRows = feeRows.filter(
-    (r) => r.status === 'pending' || r.status === 'overdue' || r.status === 'partial'
+  const unpaidRows = useMemo(
+    () =>
+      feeRows.filter(
+        (r) => r.status === 'pending' || r.status === 'overdue' || r.status === 'partial'
+      ),
+    [feeRows]
   );
 
   // Latest Exam Averages
   const latestExam = data.exams[data.exams.length - 1];
-  const examSummaries = latestExam
-    ? activeStudents.map((student) => ({
-        student,
-        summary: computeStudentExamSummary(
-          student,
-          latestExam.id,
-          data.marks,
-          data.settings.passingPercentage
-        ),
-      }))
-    : [];
+  const examSummaries = useMemo(
+    () =>
+      latestExam
+        ? activeStudents.map((student) => ({
+            student,
+            summary: computeStudentExamSummary(
+              student,
+              latestExam.id,
+              data.marks,
+              data.settings.passingPercentage
+            ),
+          }))
+        : [],
+    [activeStudents, latestExam, data.marks, data.settings.passingPercentage]
+  );
 
-  const gradedStudents = examSummaries.filter((e) =>
-    data.marks.some(
-      (m) => m.examId === latestExam?.id && m.studentId === e.student.id
-    )
+  const gradedStudents = useMemo(
+    () =>
+      examSummaries.filter((e) =>
+        data.marks.some(
+          (m) => m.examId === latestExam?.id && m.studentId === e.student.id
+        )
+      ),
+    [examSummaries, data.marks, latestExam]
   );
   const avgScore =
     gradedStudents.length > 0
@@ -127,26 +147,34 @@ export function DashboardView({
       : 0;
 
   // Today's Attendance
-  const todayAttendanceMap = new Map(
-    data.attendance
-      .filter((a) => a.date === today)
-      .map((a) => [a.studentId, a.status])
+  const todayAttendanceMap = useMemo(
+    () =>
+      new Map(
+        data.attendance
+          .filter((a) => a.date === today)
+          .map((a) => [a.studentId, a.status])
+      ),
+    [data.attendance, today]
   );
   const presentTodayCount = activeStudents.filter(
     (s) => todayAttendanceMap.get(s.id) === 'present'
   ).length;
 
-  const decliningStudents = activeStudents
-    .map((s) =>
-      computeStudentProgressReport(
-        s,
-        activeStudents,
-        data.exams,
-        data.marks,
-        data.settings.passingPercentage
-      )
-    )
-    .filter((r) => r.trend === 'continuously_declining');
+  const decliningStudents = useMemo(
+    () =>
+      activeStudents
+        .map((s) =>
+          computeStudentProgressReport(
+            s,
+            activeStudents,
+            data.exams,
+            data.marks,
+            data.settings.passingPercentage
+          )
+        )
+        .filter((r) => r.trend === 'continuously_declining'),
+    [activeStudents, data.exams, data.marks, data.settings.passingPercentage]
+  );
 
   const getFeeReminderHref = (row: (typeof feeRows)[number]) => {
     const phone = sanitizePhoneForWhatsApp(row.student.parentPhone);
